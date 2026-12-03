@@ -1,0 +1,4460 @@
+[
+ {
+  "id": "ecosystems-0",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Que signifie biotique ?",
+  "options": [
+   "Vivant",
+   "Non vivant",
+   "Minéral",
+   "Climat"
+  ],
+  "answer": "Vivant",
+  "en": "Biotic means living.",
+  "translation": "What does biotic mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-1",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Quel élément est abiotique ?",
+  "options": [
+   "L’eau",
+   "Un renard",
+   "Un arbre",
+   "Un champignon"
+  ],
+  "answer": "L’eau",
+  "en": "Water is nonliving.",
+  "translation": "Which element is abiotic?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-2",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Quel élément est biotique ?",
+  "options": [
+   "Un lapin",
+   "La lumière",
+   "Une roche",
+   "La température"
+  ],
+  "answer": "Un lapin",
+  "en": "A rabbit is living.",
+  "translation": "Which element is biotic?",
+  "duel_enabled": false,
+  "aliases": [
+   "lapin"
+  ]
+ },
+ {
+  "id": "ecosystems-3",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Qu’est-ce qu’un écosystème ?",
+  "options": [
+   "Les organismes et leur milieu en interaction",
+   "Une seule espèce",
+   "Un animal seul",
+   "Un climat seulement"
+  ],
+  "answer": "Les organismes et leur milieu en interaction",
+  "en": "An ecosystem includes organisms and their environment.",
+  "translation": "What is an ecosystem?",
+  "duel_enabled": false,
+  "aliases": [
+   "organismes et leur milieu en interaction"
+  ]
+ },
+ {
+  "id": "ecosystems-4",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Que fait un écologiste ?",
+  "options": [
+   "Étudie l’écologie",
+   "Étudie seulement les roches",
+   "Construit des maisons",
+   "Étudie les étoiles"
+  ],
+  "answer": "Étudie l’écologie",
+  "en": "An ecologist studies ecology.",
+  "translation": "What does an ecologist do?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-5",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Que signifie écologie ?",
+  "options": [
+   "Étude des interactions des êtres vivants et de leur milieu",
+   "Étude des étoiles",
+   "Étude des nombres",
+   "Étude des machines"
+  ],
+  "answer": "Étude des interactions des êtres vivants et de leur milieu",
+  "en": "Ecology studies interactions among organisms and their environment.",
+  "translation": "What does ecology mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-6",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Qu’est-ce qu’un biome ?",
+  "options": [
+   "Un ensemble d’écosystèmes aux conditions similaires",
+   "Un seul animal",
+   "Une chaîne de trois animaux",
+   "Une population unique"
+  ],
+  "answer": "Un ensemble d’écosystèmes aux conditions similaires",
+  "en": "A biome groups ecosystems with similar conditions.",
+  "translation": "What is a biome?",
+  "duel_enabled": false,
+  "aliases": [
+   "ensemble d’écosystèmes aux conditions similaires"
+  ]
+ },
+ {
+  "id": "ecosystems-7",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Qu’est-ce qu’une population ?",
+  "options": [
+   "Des individus de la même espèce dans un même milieu",
+   "Toutes les roches",
+   "Toutes les espèces du monde",
+   "Un seul individu"
+  ],
+  "answer": "Des individus de la même espèce dans un même milieu",
+  "en": "A population is one species in one area.",
+  "translation": "What is a population?",
+  "duel_enabled": true,
+  "aliases": [
+   "individus de la même espèce dans un même milieu"
+  ]
+ },
+ {
+  "id": "ecosystems-8",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Qu’est-ce qu’une communauté ?",
+  "options": [
+   "Des populations qui interagissent dans un même milieu",
+   "Un seul individu",
+   "Un facteur abiotique",
+   "Une seule population"
+  ],
+  "answer": "Des populations qui interagissent dans un même milieu",
+  "en": "A community contains interacting populations.",
+  "translation": "What is a community?",
+  "duel_enabled": true,
+  "aliases": [
+   "populations qui interagissent dans un même milieu"
+  ]
+ },
+ {
+  "id": "ecosystems-9",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Des lapins vivant dans un même champ forment quoi ?",
+  "options": [
+   "Une population",
+   "Un biome",
+   "Un facteur abiotique",
+   "Une pyramide"
+  ],
+  "answer": "Une population",
+  "en": "Same species in one area means population.",
+  "translation": "What do rabbits living in the same field form?",
+  "duel_enabled": false,
+  "aliases": [
+   "population"
+  ]
+ },
+ {
+  "id": "ecosystems-10",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Des lapins, des renards et des plantes dans un champ forment quoi ?",
+  "options": [
+   "Une communauté",
+   "Une seule espèce",
+   "Un facteur abiotique",
+   "Un seul organisme"
+  ],
+  "answer": "Une communauté",
+  "en": "Multiple populations form a community.",
+  "translation": "What do rabbits, foxes and plants in a field form?",
+  "duel_enabled": false,
+  "aliases": [
+   "communauté"
+  ]
+ },
+ {
+  "id": "ecosystems-11",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Selon les notes, les individus d’une même espèce peuvent généralement faire quoi ?",
+  "options": [
+   "Se reproduire entre eux et avoir des descendants viables",
+   "Produire leur propre lumière",
+   "Vivre sans énergie",
+   "Être tous identiques"
+  ],
+  "answer": "Se reproduire entre eux et avoir des descendants viables",
+  "en": "The notes describe a species by shared traits and reproduction.",
+  "translation": "According to the notes, what can members of the same species generally do?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-12",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Deux espèces différentes se disputent la nourriture. Quel type de compétition ?",
+  "options": [
+   "Interspécifique",
+   "Intraspécifique",
+   "Photosynthèse",
+   "Décomposition"
+  ],
+  "answer": "Interspécifique",
+  "en": "Inter means between different species.",
+  "translation": "Two different species compete for food. What type of competition is this?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-13",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Deux cerfs de la même espèce se disputent un territoire. Quel type de compétition ?",
+  "options": [
+   "Intraspécifique",
+   "Interspécifique",
+   "Décomposition",
+   "Bioamplification"
+  ],
+  "answer": "Intraspécifique",
+  "en": "Intra means within the same species.",
+  "translation": "Two deer of the same species compete for territory. What type of competition is this?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-14",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Qu’est-ce qu’une adaptation ?",
+  "options": [
+   "Une caractéristique qui aide à vivre dans son milieu",
+   "Une chaîne alimentaire",
+   "Un contaminant",
+   "Un niveau trophique"
+  ],
+  "answer": "Une caractéristique qui aide à vivre dans son milieu",
+  "en": "An adaptation helps an organism survive in its environment.",
+  "translation": "What is an adaptation?",
+  "duel_enabled": false,
+  "aliases": [
+   "caractéristique qui aide à vivre dans son milieu"
+  ]
+ },
+ {
+  "id": "ecosystems-15",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Un animal chasse un autre animal. Comment appelle-t-on le chasseur ?",
+  "options": [
+   "Prédateur",
+   "Proie",
+   "Producteur",
+   "Biome"
+  ],
+  "answer": "Prédateur",
+  "en": "The hunter is the predator.",
+  "translation": "An animal hunts another animal. What is the hunter called?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-16",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Comment appelle-t-on un animal chassé pour servir de nourriture ?",
+  "options": [
+   "Proie",
+   "Prédateur",
+   "Producteur",
+   "Autotrophe"
+  ],
+  "answer": "Proie",
+  "en": "The hunted animal is prey.",
+  "translation": "What is an animal hunted for food called?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-17",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Dans les notes, le renard mange le lapin. Qui est la proie ?",
+  "options": [
+   "Le lapin",
+   "Le renard",
+   "Le soleil",
+   "L’herbe"
+  ],
+  "answer": "Le lapin",
+  "en": "The rabbit is eaten by the fox.",
+  "translation": "In the notes, the fox eats the rabbit. Which is the prey?",
+  "duel_enabled": false,
+  "aliases": [
+   "lapin"
+  ]
+ },
+ {
+  "id": "ecosystems-18",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Quel animal est un prédateur de la souris selon la page 9 ?",
+  "options": [
+   "Le serpent",
+   "Le lapin",
+   "La sauterelle",
+   "Le ver de terre"
+  ],
+  "answer": "Le serpent",
+  "en": "The snake eats mice in the table.",
+  "translation": "Which animal is a predator of the mouse according to page 9?",
+  "duel_enabled": false,
+  "aliases": [
+   "serpent"
+  ]
+ },
+ {
+  "id": "ecosystems-19",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Que peut-il arriver au zooplancton si les poissons qui le mangent disparaissent ?",
+  "options": [
+   "Sa population peut augmenter",
+   "Il devient abiotique",
+   "Il devient un producteur",
+   "Il disparaît nécessairement"
+  ],
+  "answer": "Sa population peut augmenter",
+  "en": "Fewer predators may allow prey numbers to rise.",
+  "translation": "What could happen to zooplankton if the fish that eat it disappear?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-20",
+  "unit": "ecosystems",
+  "topic": "Interactions",
+  "q": "Si la morue polaire disparaît, que risque l’ours polaire dans la chaîne donnée ?",
+  "options": [
+   "Un manque de nourriture",
+   "Plus de lumière",
+   "Une transformation en producteur",
+   "Aucun changement possible"
+  ],
+  "answer": "Un manque de nourriture",
+  "en": "The bear loses a food source in this simplified chain.",
+  "translation": "If polar cod disappear, what risk does the polar bear face in the given chain?",
+  "duel_enabled": false,
+  "aliases": [
+   "manque de nourriture"
+  ]
+ },
+ {
+  "id": "ecosystems-21",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Quel organisme produit sa propre matière organique ?",
+  "options": [
+   "Un autotrophe",
+   "Un hétérotrophe",
+   "Une proie seulement",
+   "Un carnivore"
+  ],
+  "answer": "Un autotrophe",
+  "en": "Autotrophs make their own organic matter.",
+  "translation": "Which organism produces its own organic matter?",
+  "duel_enabled": true,
+  "aliases": [
+   "autotrophe"
+  ]
+ },
+ {
+  "id": "ecosystems-22",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Quel organisme doit consommer de la matière organique existante ?",
+  "options": [
+   "Un hétérotrophe",
+   "Un autotrophe",
+   "Une roche",
+   "Le soleil"
+  ],
+  "answer": "Un hétérotrophe",
+  "en": "Heterotrophs obtain food from existing organic matter.",
+  "translation": "Which organism must consume existing organic matter?",
+  "duel_enabled": true,
+  "aliases": [
+   "hétérotrophe"
+  ]
+ },
+ {
+  "id": "ecosystems-23",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Que mange un herbivore ?",
+  "options": [
+   "Des plantes",
+   "Seulement des animaux",
+   "Des roches",
+   "Rien"
+  ],
+  "answer": "Des plantes",
+  "en": "Herbivores eat plants.",
+  "translation": "What does an herbivore eat?",
+  "duel_enabled": true,
+  "aliases": [
+   "plantes"
+  ]
+ },
+ {
+  "id": "ecosystems-24",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Que mange un carnivore ?",
+  "options": [
+   "Des animaux",
+   "Seulement des plantes",
+   "Des minéraux uniquement",
+   "Rien"
+  ],
+  "answer": "Des animaux",
+  "en": "Carnivores eat animals.",
+  "translation": "What does a carnivore eat?",
+  "duel_enabled": true,
+  "aliases": [
+   "animaux"
+  ]
+ },
+ {
+  "id": "ecosystems-25",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Que mange un omnivore ?",
+  "options": [
+   "Des plantes et des animaux",
+   "Seulement des plantes",
+   "Seulement des animaux",
+   "Seulement des minéraux"
+  ],
+  "answer": "Des plantes et des animaux",
+  "en": "Omnivores eat both plants and animals.",
+  "translation": "What does an omnivore eat?",
+  "duel_enabled": true,
+  "aliases": [
+   "plantes et des animaux"
+  ]
+ },
+ {
+  "id": "ecosystems-26",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Que mange un frugivore ?",
+  "options": [
+   "Des fruits",
+   "Des roches",
+   "Des poissons seulement",
+   "Des racines seulement"
+  ],
+  "answer": "Des fruits",
+  "en": "Frugivores eat fruit.",
+  "translation": "What does a frugivore eat?",
+  "duel_enabled": true,
+  "aliases": [
+   "fruits"
+  ]
+ },
+ {
+  "id": "ecosystems-27",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Que mange un insectivore ?",
+  "options": [
+   "Des insectes",
+   "Des fruits seulement",
+   "Des roches",
+   "Des graines seulement"
+  ],
+  "answer": "Des insectes",
+  "en": "Insectivores eat insects.",
+  "translation": "What does an insectivore eat?",
+  "duel_enabled": true,
+  "aliases": [
+   "insectes"
+  ]
+ },
+ {
+  "id": "ecosystems-28",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Quel est le rôle des décomposeurs ?",
+  "options": [
+   "Recycler la matière organique morte",
+   "Produire la lumière solaire",
+   "Chasser uniquement les lapins",
+   "Empêcher toute décomposition"
+  ],
+  "answer": "Recycler la matière organique morte",
+  "en": "Decomposers recycle dead organic matter.",
+  "translation": "What is the role of decomposers?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-29",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Quel organisme est un exemple de décomposeur dans les notes ?",
+  "options": [
+   "Un champignon",
+   "Un lion",
+   "Un cheval",
+   "Un renard"
+  ],
+  "answer": "Un champignon",
+  "en": "Fungi are examples of decomposers.",
+  "translation": "Which organism is an example of a decomposer in the notes?",
+  "duel_enabled": false,
+  "aliases": [
+   "champignon"
+  ]
+ },
+ {
+  "id": "ecosystems-30",
+  "unit": "ecosystems",
+  "topic": "Nutrition",
+  "q": "Quel organisme est un producteur ?",
+  "options": [
+   "L’herbe",
+   "Le renard",
+   "Le lapin",
+   "La chouette"
+  ],
+  "answer": "L’herbe",
+  "en": "Grass produces organic matter.",
+  "translation": "Which organism is a producer?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-31",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Que signifie une flèche dans une chaîne alimentaire ?",
+  "options": [
+   "Est mangé par",
+   "Mange",
+   "Est identique à",
+   "Se reproduit avec"
+  ],
+  "answer": "Est mangé par",
+  "en": "The arrow points from food to eater.",
+  "translation": "What does an arrow in a food chain mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-32",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Quel est le premier maillon d’une chaîne alimentaire dans les exemples ?",
+  "options": [
+   "Un producteur",
+   "Un carnivore",
+   "Un prédateur supérieur",
+   "Un consommateur secondaire"
+  ],
+  "answer": "Un producteur",
+  "en": "The examples start with producers.",
+  "translation": "What is the first link in a food chain in the examples?",
+  "duel_enabled": false,
+  "aliases": [
+   "producteur"
+  ]
+ },
+ {
+  "id": "ecosystems-33",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Qu’est-ce qu’un réseau alimentaire ?",
+  "options": [
+   "Plusieurs chaînes alimentaires liées",
+   "Une seule espèce",
+   "Une seule flèche",
+   "Une population isolée"
+  ],
+  "answer": "Plusieurs chaînes alimentaires liées",
+  "en": "A food web connects food chains.",
+  "translation": "What is a food web?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-34",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Graines → mulot → chouette : qui mange le mulot ?",
+  "options": [
+   "La chouette",
+   "Les graines",
+   "Le mulot",
+   "Le soleil"
+  ],
+  "answer": "La chouette",
+  "en": "The arrow leads from mouse to owl.",
+  "translation": "Seeds → field mouse → owl: what eats the field mouse?",
+  "duel_enabled": true,
+  "aliases": [
+   "chouette"
+  ]
+ },
+ {
+  "id": "ecosystems-35",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Quelle chaîne est dans le bon ordre ?",
+  "options": [
+   "Herbe → lapin → renard",
+   "Renard → lapin → herbe",
+   "Lapin → herbe → renard",
+   "Herbe → renard → lapin"
+  ],
+  "answer": "Herbe → lapin → renard",
+  "en": "Food comes before its consumer.",
+  "translation": "Which chain is in the correct order?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-36",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Quelle chaîne se termine par le lynx selon la page 9 ?",
+  "options": [
+   "Céréale → souris → chouette → lynx",
+   "Lynx → souris → céréale",
+   "Céréale → lynx → souris",
+   "Souris → céréale → lynx"
+  ],
+  "answer": "Céréale → souris → chouette → lynx",
+  "en": "The owl eats mice and is eaten by the lynx in the table.",
+  "translation": "Which chain ends with the lynx according to page 9?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-37",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Quelle chaîne contient la grenouille dans le bon ordre ?",
+  "options": [
+   "Feuille → sauterelle → grenouille → serpent",
+   "Grenouille → feuille → serpent",
+   "Serpent → grenouille → feuille",
+   "Feuille → serpent → sauterelle"
+  ],
+  "answer": "Feuille → sauterelle → grenouille → serpent",
+  "en": "The grasshopper eats leaves and the frog eats it.",
+  "translation": "Which chain includes the frog in the correct order?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-38",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Dans feuille → chenille → mésange → martre, qui mange la chenille ?",
+  "options": [
+   "La mésange",
+   "La feuille",
+   "La martre directement",
+   "Le soleil"
+  ],
+  "answer": "La mésange",
+  "en": "The bird eats the caterpillar.",
+  "translation": "In leaf → caterpillar → tit → marten, what eats the caterpillar?",
+  "duel_enabled": true,
+  "aliases": [
+   "mésange"
+  ]
+ },
+ {
+  "id": "ecosystems-39",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Dans herbe → criquet → musaraigne → hibou, quel animal mange le criquet ?",
+  "options": [
+   "La musaraigne",
+   "Le hibou directement",
+   "L’herbe",
+   "Le renard"
+  ],
+  "answer": "La musaraigne",
+  "en": "The shrew eats the cricket.",
+  "translation": "In grass → grasshopper → shrew → owl, what animal eats the grasshopper?",
+  "duel_enabled": true,
+  "aliases": [
+   "musaraigne"
+  ],
+  "visual": "chain"
+ },
+ {
+  "id": "ecosystems-40",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Qu’est-ce qu’un niveau trophique ?",
+  "options": [
+   "Le rang dans une chaîne alimentaire",
+   "La température du milieu",
+   "Le nombre d’espèces du monde",
+   "La taille d’un animal"
+  ],
+  "answer": "Le rang dans une chaîne alimentaire",
+  "en": "A trophic level is a feeding position.",
+  "translation": "What is a trophic level?",
+  "duel_enabled": false,
+  "aliases": [
+   "rang dans une chaîne alimentaire"
+  ]
+ },
+ {
+  "id": "ecosystems-41",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Quel niveau vient juste après les producteurs ?",
+  "options": [
+   "Consommateurs primaires",
+   "Consommateurs tertiaires",
+   "Consommateurs secondaires",
+   "Producteurs secondaires"
+  ],
+  "answer": "Consommateurs primaires",
+  "en": "Primary consumers eat producers.",
+  "translation": "What level comes immediately after producers?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-42",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Dans phytoplancton → zooplancton → morue → ours, quel est le consommateur secondaire ?",
+  "options": [
+   "La morue",
+   "Le phytoplancton",
+   "Le zooplancton",
+   "L’ours"
+  ],
+  "answer": "La morue",
+  "en": "The cod eats the primary consumer.",
+  "translation": "In phytoplankton → zooplankton → cod → bear, which is the secondary consumer?",
+  "duel_enabled": true,
+  "aliases": [
+   "morue"
+  ]
+ },
+ {
+  "id": "ecosystems-43",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Dans cette chaîne, quel est le consommateur tertiaire : phytoplancton → zooplancton → morue → ours ?",
+  "options": [
+   "L’ours",
+   "La morue",
+   "Le zooplancton",
+   "Le phytoplancton"
+  ],
+  "answer": "L’ours",
+  "en": "The bear is the third consumer.",
+  "translation": "In this chain, which is the tertiary consumer: phytoplankton → zooplankton → cod → bear?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-44",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Quel niveau possède le plus d’énergie dans la pyramide ?",
+  "options": [
+   "Les producteurs",
+   "Les consommateurs tertiaires",
+   "Les consommateurs secondaires",
+   "Tous également"
+  ],
+  "answer": "Les producteurs",
+  "en": "Producers form the energy-rich base.",
+  "translation": "Which level has the most energy in the pyramid?",
+  "duel_enabled": true,
+  "aliases": [
+   "producteurs"
+  ],
+  "visual": "pyramid"
+ },
+ {
+  "id": "ecosystems-45",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Environ quel pourcentage d’énergie passe au niveau suivant ?",
+  "options": [
+   "10 %",
+   "100 %",
+   "50 %",
+   "0,1 %"
+  ],
+  "answer": "10 %",
+  "en": "The notes use the approximate ten-percent rule.",
+  "translation": "Approximately what percentage of energy passes to the next level?",
+  "duel_enabled": true,
+  "aliases": [
+   "10"
+  ],
+  "visual": "pyramid"
+ },
+ {
+  "id": "ecosystems-46",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Quel pourcentage de l’énergie initiale atteint les consommateurs secondaires ?",
+  "options": [
+   "1 %",
+   "10 %",
+   "100 %",
+   "0,1 %"
+  ],
+  "answer": "1 %",
+  "en": "Ten percent of ten percent is one percent.",
+  "translation": "What percentage of initial energy reaches secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "1"
+  ],
+  "visual": "pyramid"
+ },
+ {
+  "id": "ecosystems-47",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Quel pourcentage de l’énergie initiale atteint les consommateurs tertiaires ?",
+  "options": [
+   "0,1 %",
+   "1 %",
+   "10 %",
+   "100 %"
+  ],
+  "answer": "0,1 %",
+  "en": "Three transfers leave about 0.1 percent.",
+  "translation": "What percentage of initial energy reaches tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "0,1",
+   "0.1"
+  ],
+  "visual": "pyramid"
+ },
+ {
+  "id": "ecosystems-48",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Qu’est-ce que la bioamplification ?",
+  "options": [
+   "L’augmentation de la concentration d’un contaminant le long d’une chaîne",
+   "La création d’énergie",
+   "La disparition de toutes les proies",
+   "La production de lumière"
+  ],
+  "answer": "L’augmentation de la concentration d’un contaminant le long d’une chaîne",
+  "en": "Biomagnification increases contaminant concentration along a food chain.",
+  "translation": "What is biomagnification?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-49",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Si un contaminant subit une bioamplification, où sa concentration est-elle généralement la plus élevée ?",
+  "options": [
+   "Chez les consommateurs supérieurs",
+   "Dans la lumière",
+   "Chez les producteurs seulement",
+   "Dans tous les niveaux également"
+  ],
+  "answer": "Chez les consommateurs supérieurs",
+  "en": "Higher trophic levels can accumulate higher contaminant concentrations.",
+  "translation": "If a contaminant undergoes biomagnification, where is its concentration usually highest?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-50",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 100 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "10 unités",
+   "100 unités",
+   "1 unités",
+   "20 unités"
+  ],
+  "answer": "10 unités",
+  "en": "Apply the 10% rule at each transfer: 100 / 10 = 10.",
+  "translation": "Producers have 100 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "10"
+  ]
+ },
+ {
+  "id": "ecosystems-51",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 100 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "1 unités",
+   "10 unités",
+   "0.1 unités",
+   "2 unités"
+  ],
+  "answer": "1 unités",
+  "en": "Apply the 10% rule at each transfer: 100 / 100 = 1.",
+  "translation": "Producers have 100 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "1"
+  ]
+ },
+ {
+  "id": "ecosystems-52",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 100 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "0.1 unités",
+   "1 unités",
+   "0.01 unités",
+   "0.2 unités"
+  ],
+  "answer": "0.1 unités",
+  "en": "Apply the 10% rule at each transfer: 100 / 1000 = 0.1.",
+  "translation": "Producers have 100 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "0.1"
+  ]
+ },
+ {
+  "id": "ecosystems-53",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 500 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "50 unités",
+   "500 unités",
+   "5 unités",
+   "100 unités"
+  ],
+  "answer": "50 unités",
+  "en": "Apply the 10% rule at each transfer: 500 / 10 = 50.",
+  "translation": "Producers have 500 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "50"
+  ]
+ },
+ {
+  "id": "ecosystems-54",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 500 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "5 unités",
+   "50 unités",
+   "0.5 unités",
+   "10 unités"
+  ],
+  "answer": "5 unités",
+  "en": "Apply the 10% rule at each transfer: 500 / 100 = 5.",
+  "translation": "Producers have 500 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "5"
+  ]
+ },
+ {
+  "id": "ecosystems-55",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 500 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "0.5 unités",
+   "5 unités",
+   "0.05 unités",
+   "1 unités"
+  ],
+  "answer": "0.5 unités",
+  "en": "Apply the 10% rule at each transfer: 500 / 1000 = 0.5.",
+  "translation": "Producers have 500 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "0.5"
+  ]
+ },
+ {
+  "id": "ecosystems-56",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 1000 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "100 unités",
+   "1000 unités",
+   "10 unités",
+   "200 unités"
+  ],
+  "answer": "100 unités",
+  "en": "Apply the 10% rule at each transfer: 1000 / 10 = 100.",
+  "translation": "Producers have 1000 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "100"
+  ]
+ },
+ {
+  "id": "ecosystems-57",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 1000 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "10 unités",
+   "100 unités",
+   "1 unités",
+   "20 unités"
+  ],
+  "answer": "10 unités",
+  "en": "Apply the 10% rule at each transfer: 1000 / 100 = 10.",
+  "translation": "Producers have 1000 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "10"
+  ]
+ },
+ {
+  "id": "ecosystems-58",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 1000 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "1 unités",
+   "10 unités",
+   "0.1 unités",
+   "2 unités"
+  ],
+  "answer": "1 unités",
+  "en": "Apply the 10% rule at each transfer: 1000 / 1000 = 1.",
+  "translation": "Producers have 1000 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "1"
+  ]
+ },
+ {
+  "id": "ecosystems-59",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 2000 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "200 unités",
+   "2000 unités",
+   "20 unités",
+   "400 unités"
+  ],
+  "answer": "200 unités",
+  "en": "Apply the 10% rule at each transfer: 2000 / 10 = 200.",
+  "translation": "Producers have 2000 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "200"
+  ]
+ },
+ {
+  "id": "ecosystems-60",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 2000 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "20 unités",
+   "200 unités",
+   "2 unités",
+   "40 unités"
+  ],
+  "answer": "20 unités",
+  "en": "Apply the 10% rule at each transfer: 2000 / 100 = 20.",
+  "translation": "Producers have 2000 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "20"
+  ]
+ },
+ {
+  "id": "ecosystems-61",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 2000 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "2 unités",
+   "20 unités",
+   "0.2 unités",
+   "4 unités"
+  ],
+  "answer": "2 unités",
+  "en": "Apply the 10% rule at each transfer: 2000 / 1000 = 2.",
+  "translation": "Producers have 2000 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "2"
+  ]
+ },
+ {
+  "id": "ecosystems-62",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 5000 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "500 unités",
+   "5000 unités",
+   "50 unités",
+   "1000 unités"
+  ],
+  "answer": "500 unités",
+  "en": "Apply the 10% rule at each transfer: 5000 / 10 = 500.",
+  "translation": "Producers have 5000 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "500"
+  ]
+ },
+ {
+  "id": "ecosystems-63",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 5000 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "50 unités",
+   "500 unités",
+   "5 unités",
+   "100 unités"
+  ],
+  "answer": "50 unités",
+  "en": "Apply the 10% rule at each transfer: 5000 / 100 = 50.",
+  "translation": "Producers have 5000 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "50"
+  ]
+ },
+ {
+  "id": "ecosystems-64",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 5000 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "5 unités",
+   "50 unités",
+   "0.5 unités",
+   "10 unités"
+  ],
+  "answer": "5 unités",
+  "en": "Apply the 10% rule at each transfer: 5000 / 1000 = 5.",
+  "translation": "Producers have 5000 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "5"
+  ]
+ },
+ {
+  "id": "ecosystems-65",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 10000 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "1000 unités",
+   "10000 unités",
+   "100 unités",
+   "2000 unités"
+  ],
+  "answer": "1000 unités",
+  "en": "Apply the 10% rule at each transfer: 10000 / 10 = 1000.",
+  "translation": "Producers have 10000 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "1000"
+  ]
+ },
+ {
+  "id": "ecosystems-66",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 10000 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "100 unités",
+   "1000 unités",
+   "10 unités",
+   "200 unités"
+  ],
+  "answer": "100 unités",
+  "en": "Apply the 10% rule at each transfer: 10000 / 100 = 100.",
+  "translation": "Producers have 10000 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "100"
+  ]
+ },
+ {
+  "id": "ecosystems-67",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 10000 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "10 unités",
+   "100 unités",
+   "1 unités",
+   "20 unités"
+  ],
+  "answer": "10 unités",
+  "en": "Apply the 10% rule at each transfer: 10000 / 1000 = 10.",
+  "translation": "Producers have 10000 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "10"
+  ]
+ },
+ {
+  "id": "ecosystems-68",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 20000 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "2000 unités",
+   "20000 unités",
+   "200 unités",
+   "4000 unités"
+  ],
+  "answer": "2000 unités",
+  "en": "Apply the 10% rule at each transfer: 20000 / 10 = 2000.",
+  "translation": "Producers have 20000 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "2000"
+  ]
+ },
+ {
+  "id": "ecosystems-69",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 20000 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "200 unités",
+   "2000 unités",
+   "20 unités",
+   "400 unités"
+  ],
+  "answer": "200 unités",
+  "en": "Apply the 10% rule at each transfer: 20000 / 100 = 200.",
+  "translation": "Producers have 20000 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "200"
+  ]
+ },
+ {
+  "id": "ecosystems-70",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 20000 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "20 unités",
+   "200 unités",
+   "2 unités",
+   "40 unités"
+  ],
+  "answer": "20 unités",
+  "en": "Apply the 10% rule at each transfer: 20000 / 1000 = 20.",
+  "translation": "Producers have 20000 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "20"
+  ]
+ },
+ {
+  "id": "ecosystems-71",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 50000 unités d’énergie. Combien atteignent environ les consommateurs primaires ?",
+  "options": [
+   "5000 unités",
+   "50000 unités",
+   "500 unités",
+   "10000 unités"
+  ],
+  "answer": "5000 unités",
+  "en": "Apply the 10% rule at each transfer: 50000 / 10 = 5000.",
+  "translation": "Producers have 50000 energy units. Approximately how many reach primary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "5000"
+  ]
+ },
+ {
+  "id": "ecosystems-72",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 50000 unités d’énergie. Combien atteignent environ les consommateurs secondaires ?",
+  "options": [
+   "500 unités",
+   "5000 unités",
+   "50 unités",
+   "1000 unités"
+  ],
+  "answer": "500 unités",
+  "en": "Apply the 10% rule at each transfer: 50000 / 100 = 500.",
+  "translation": "Producers have 50000 energy units. Approximately how many reach secondary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "500"
+  ]
+ },
+ {
+  "id": "ecosystems-73",
+  "unit": "ecosystems",
+  "topic": "Énergie",
+  "q": "Les producteurs ont 50000 unités d’énergie. Combien atteignent environ les consommateurs tertiaires ?",
+  "options": [
+   "50 unités",
+   "500 unités",
+   "5 unités",
+   "100 unités"
+  ],
+  "answer": "50 unités",
+  "en": "Apply the 10% rule at each transfer: 50000 / 1000 = 50.",
+  "translation": "Producers have 50000 energy units. Approximately how many reach tertiary consumers?",
+  "duel_enabled": true,
+  "aliases": [
+   "50"
+  ]
+ },
+ {
+  "id": "reproduction-0",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Combien de parents sont nécessaires pour la reproduction asexuée ?",
+  "options": [
+   "Un seul parent",
+   "Deux parents",
+   "Trois parents",
+   "Aucun parent"
+  ],
+  "answer": "Un seul parent",
+  "en": "Asexual reproduction requires one parent.",
+  "translation": "How many parents are needed for asexual reproduction?",
+  "duel_enabled": true,
+  "aliases": [
+   "seul parent"
+  ]
+ },
+ {
+  "id": "reproduction-1",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "La reproduction asexuée produit généralement des descendants…",
+  "options": [
+   "Génétiquement identiques",
+   "Tous différents",
+   "Avec 23 chromosomes seulement",
+   "Sans ADN"
+  ],
+  "answer": "Génétiquement identiques",
+  "en": "Offspring are usually genetically identical, except for mutations.",
+  "translation": "Asexual reproduction generally produces offspring that are…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-2",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Quel processus divise une bactérie en deux cellules identiques ?",
+  "options": [
+   "La fission binaire",
+   "Le bourgeonnement",
+   "La conjugaison",
+   "La fécondation"
+  ],
+  "answer": "La fission binaire",
+  "en": "Binary fission splits one cell into two.",
+  "translation": "What process divides a bacterium into two identical cells?",
+  "duel_enabled": true,
+  "aliases": [
+   "fission binaire"
+  ]
+ },
+ {
+  "id": "reproduction-3",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Le corail peut former un nouvel organisme à partir d'une petite excroissance. C'est…",
+  "options": [
+   "Le bourgeonnement",
+   "La fission binaire",
+   "La méiose",
+   "La fécondation"
+  ],
+  "answer": "Le bourgeonnement",
+  "en": "Budding grows a new organism from a small bud.",
+  "translation": "Coral can form a new organism from a small outgrowth. This is…",
+  "duel_enabled": true,
+  "aliases": [
+   "bourgeonnement"
+  ]
+ },
+ {
+  "id": "reproduction-4",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Quel processus crée un nouvel organisme à partir d'un fragment détaché ?",
+  "options": [
+   "La segmentation",
+   "La conjugaison",
+   "La mitose",
+   "La fécondation"
+  ],
+  "answer": "La segmentation",
+  "en": "Fragmentation creates an organism from a separated part.",
+  "translation": "What process creates a new organism from a detached fragment?",
+  "duel_enabled": true,
+  "aliases": [
+   "segmentation"
+  ]
+ },
+ {
+  "id": "reproduction-5",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Comment appelle-t-on la production de spores ?",
+  "options": [
+   "La sporulation",
+   "La fission binaire",
+   "La conjugaison",
+   "La fécondation"
+  ],
+  "answer": "La sporulation",
+  "en": "Sporulation produces spores.",
+  "translation": "What is the production of spores called?",
+  "duel_enabled": true,
+  "aliases": [
+   "sporulation"
+  ]
+ },
+ {
+  "id": "reproduction-6",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Les stolons du fraisier sont un exemple de…",
+  "options": [
+   "Reproduction végétative",
+   "Méiose",
+   "Conjugaison",
+   "Fécondation externe"
+  ],
+  "answer": "Reproduction végétative",
+  "en": "Runners are a form of vegetative reproduction.",
+  "translation": "Strawberry runners are an example of…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-7",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Quel est un avantage de la reproduction asexuée ?",
+  "options": [
+   "Un seul parent suffit",
+   "Une grande variété génétique",
+   "Deux gamètes nécessaires",
+   "La formation d'un zygote"
+  ],
+  "answer": "Un seul parent suffit",
+  "en": "Only one parent is needed.",
+  "translation": "What is an advantage of asexual reproduction?",
+  "duel_enabled": false,
+  "aliases": [
+   "seul parent suffit"
+  ]
+ },
+ {
+  "id": "reproduction-8",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Quel est un désavantage de la reproduction asexuée ?",
+  "options": [
+   "Peu de variété génétique",
+   "Toujours très lente",
+   "Toujours deux parents",
+   "Toujours des gamètes"
+  ],
+  "answer": "Peu de variété génétique",
+  "en": "Low genetic diversity is a disadvantage.",
+  "translation": "What is a disadvantage of asexual reproduction?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-9",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Quel exemple est associé à la fission binaire dans les notes ?",
+  "options": [
+   "Les bactéries",
+   "Les tortues",
+   "Les humains",
+   "Les grenouilles"
+  ],
+  "answer": "Les bactéries",
+  "en": "The notes use bacteria as the example.",
+  "translation": "Which example is associated with binary fission in the notes?",
+  "duel_enabled": false,
+  "aliases": [
+   "bactéries"
+  ]
+ },
+ {
+  "id": "reproduction-10",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Quel exemple est associé au bourgeonnement dans les notes ?",
+  "options": [
+   "Le corail",
+   "Le fraisier",
+   "La grenouille",
+   "La tortue"
+  ],
+  "answer": "Le corail",
+  "en": "The notes use coral as the budding example.",
+  "translation": "Which example is associated with budding in the notes?",
+  "duel_enabled": false,
+  "aliases": [
+   "corail"
+  ]
+ },
+ {
+  "id": "reproduction-11",
+  "unit": "reproduction",
+  "topic": "Asexuée",
+  "q": "Un fraisier produit un nouveau plant relié par un stolon. Quel type ?",
+  "options": [
+   "Reproduction végétative",
+   "Sporulation",
+   "Conjugaison",
+   "Fission binaire"
+  ],
+  "answer": "Reproduction végétative",
+  "en": "A runner can produce a new strawberry plant.",
+  "translation": "A strawberry plant produces a new plant connected by a runner. What type is this?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-12",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "La reproduction sexuée combine généralement…",
+  "options": [
+   "Deux gamètes",
+   "Deux cellules identiques par fission",
+   "Des spores seulement",
+   "Un seul chromosome"
+  ],
+  "answer": "Deux gamètes",
+  "en": "Sexual reproduction combines gametes.",
+  "translation": "Sexual reproduction generally combines…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-13",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Le spermatozoïde et l'ovule forment…",
+  "options": [
+   "Un zygote",
+   "Un stolon",
+   "Une spore",
+   "Un centromère"
+  ],
+  "answer": "Un zygote",
+  "en": "Sperm and egg join to form a zygote.",
+  "translation": "The sperm and egg form…",
+  "duel_enabled": true,
+  "aliases": [
+   "zygote"
+  ]
+ },
+ {
+  "id": "reproduction-14",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Quel est un avantage de la reproduction sexuée ?",
+  "options": [
+   "Plus de variété génétique",
+   "Aucune variation",
+   "Toujours plus rapide",
+   "Aucun gamète"
+  ],
+  "answer": "Plus de variété génétique",
+  "en": "Sexual reproduction creates more genetic variation.",
+  "translation": "What is an advantage of sexual reproduction?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-15",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Quel est un désavantage fréquent de la reproduction sexuée ?",
+  "options": [
+   "La nécessité de réunir des gamètes",
+   "Aucune diversité génétique",
+   "Aucun ADN",
+   "La fission binaire"
+  ],
+  "answer": "La nécessité de réunir des gamètes",
+  "en": "Sexual reproduction requires gametes to come together.",
+  "translation": "What is a common disadvantage of sexual reproduction?",
+  "duel_enabled": false,
+  "aliases": [
+   "nécessité de réunir des gamètes"
+  ]
+ },
+ {
+  "id": "reproduction-16",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "La fécondation interne se produit…",
+  "options": [
+   "À l'intérieur du corps",
+   "Dans l'eau uniquement",
+   "Dans une spore",
+   "Dans un stolon"
+  ],
+  "answer": "À l'intérieur du corps",
+  "en": "Internal fertilization happens inside the body.",
+  "translation": "Internal fertilization occurs…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-17",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "La fécondation externe se produit…",
+  "options": [
+   "À l'extérieur du corps",
+   "Dans le noyau seulement",
+   "Dans un chromosome",
+   "Dans un stolon"
+  ],
+  "answer": "À l'extérieur du corps",
+  "en": "External fertilization happens outside the body.",
+  "translation": "External fertilization occurs…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-18",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Quel animal est donné comme exemple de fécondation externe ?",
+  "options": [
+   "La grenouille",
+   "L'humain",
+   "La tortue",
+   "Le chat"
+  ],
+  "answer": "La grenouille",
+  "en": "Frogs are an example of external fertilization.",
+  "translation": "Which animal is given as an example of external fertilization?",
+  "duel_enabled": false,
+  "aliases": [
+   "grenouille"
+  ]
+ },
+ {
+  "id": "reproduction-19",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Quel animal est donné comme exemple de fécondation interne ?",
+  "options": [
+   "La tortue",
+   "La grenouille",
+   "Le poisson cité",
+   "La bactérie"
+  ],
+  "answer": "La tortue",
+  "en": "Turtles are an example of internal fertilization.",
+  "translation": "Which animal is given as an example of internal fertilization?",
+  "duel_enabled": false,
+  "aliases": [
+   "tortue"
+  ]
+ },
+ {
+  "id": "reproduction-20",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "L'hermaphrodisme signifie qu'un organisme possède…",
+  "options": [
+   "Des structures reproductrices mâles et femelles",
+   "Aucun matériel génétique",
+   "Seulement des spores",
+   "Deux noyaux permanents"
+  ],
+  "answer": "Des structures reproductrices mâles et femelles",
+  "en": "A hermaphrodite has male and female reproductive structures.",
+  "translation": "Hermaphroditism means that an organism has…",
+  "duel_enabled": false,
+  "aliases": [
+   "structures reproductrices mâles et femelles"
+  ]
+ },
+ {
+  "id": "reproduction-21",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Dans la différenciation sexuelle décrite, les mâles produisent…",
+  "options": [
+   "Des spermatozoïdes",
+   "Des ovules",
+   "Des stolons",
+   "Des spores"
+  ],
+  "answer": "Des spermatozoïdes",
+  "en": "Males produce sperm cells.",
+  "translation": "In the described sexual differentiation, males produce…",
+  "duel_enabled": true,
+  "aliases": [
+   "spermatozoïdes"
+  ]
+ },
+ {
+  "id": "reproduction-22",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "Dans la différenciation sexuelle décrite, les femelles produisent…",
+  "options": [
+   "Des ovules",
+   "Des spermatozoïdes",
+   "Des stolons",
+   "Des spores"
+  ],
+  "answer": "Des ovules",
+  "en": "Females produce egg cells.",
+  "translation": "In the described sexual differentiation, females produce…",
+  "duel_enabled": true,
+  "aliases": [
+   "ovules"
+  ]
+ },
+ {
+  "id": "reproduction-23",
+  "unit": "reproduction",
+  "topic": "Sexuée",
+  "q": "La conjugaison implique surtout…",
+  "options": [
+   "Un échange de matériel génétique",
+   "Une division en quatre gamètes",
+   "Des stolons",
+   "La formation d'une tumeur"
+  ],
+  "answer": "Un échange de matériel génétique",
+  "en": "Conjugation involves genetic material exchange.",
+  "translation": "Conjugation mainly involves…",
+  "duel_enabled": false,
+  "aliases": [
+   "échange de matériel génétique"
+  ]
+ },
+ {
+  "id": "reproduction-24",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Qu'est-ce qu'un gène ?",
+  "options": [
+   "Une section d'ADN avec des instructions",
+   "Une cellule complète",
+   "Une spore",
+   "Un noyau entier"
+  ],
+  "answer": "Une section d'ADN avec des instructions",
+  "en": "A gene is a section of DNA carrying instructions.",
+  "translation": "What is a gene?",
+  "duel_enabled": false,
+  "aliases": [
+   "section d'ADN avec des instructions"
+  ]
+ },
+ {
+  "id": "reproduction-25",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Les gènes peuvent transmettre des informations…",
+  "options": [
+   "D'une génération à l'autre",
+   "Seulement entre deux organes",
+   "Uniquement aux bactéries",
+   "Sans ADN"
+  ],
+  "answer": "D'une génération à l'autre",
+  "en": "Genes can pass information between generations.",
+  "translation": "Genes can transmit information…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-26",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Où se trouvent principalement les chromosomes d'une cellule humaine ?",
+  "options": [
+   "Dans le noyau",
+   "Dans la membrane externe",
+   "Dans les stolons",
+   "À l'extérieur de la cellule"
+  ],
+  "answer": "Dans le noyau",
+  "en": "Chromosomes are in the nucleus of a human cell.",
+  "translation": "Where are chromosomes mainly located in a human cell?",
+  "duel_enabled": true,
+  "aliases": [],
+  "visual": "chromosome"
+ },
+ {
+  "id": "reproduction-27",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Combien de chromosomes possède normalement une cellule somatique humaine ?",
+  "options": [
+   "46",
+   "23",
+   "92",
+   "4"
+  ],
+  "answer": "46",
+  "en": "Most human body cells have 46 chromosomes.",
+  "translation": "How many chromosomes does a normal human somatic cell have?",
+  "duel_enabled": true,
+  "aliases": [
+   "46"
+  ]
+ },
+ {
+  "id": "reproduction-28",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "46 chromosomes correspondent à combien de paires ?",
+  "options": [
+   "23 paires",
+   "46 paires",
+   "12 paires",
+   "2 paires"
+  ],
+  "answer": "23 paires",
+  "en": "Humans have 23 pairs of chromosomes in typical body cells.",
+  "translation": "46 chromosomes correspond to how many pairs?",
+  "duel_enabled": true,
+  "aliases": [
+   "23"
+  ]
+ },
+ {
+  "id": "reproduction-29",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Un chromosome contient principalement…",
+  "options": [
+   "De l'ADN",
+   "Des spores",
+   "Des stolons",
+   "Des ovules"
+  ],
+  "answer": "De l'ADN",
+  "en": "Chromosomes contain DNA.",
+  "translation": "A chromosome mainly contains…",
+  "duel_enabled": false,
+  "aliases": [],
+  "visual": "chromosome"
+ },
+ {
+  "id": "reproduction-30",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Les caractéristiques héritées dépendent en partie…",
+  "options": [
+   "Des gènes reçus des parents",
+   "De la température seulement",
+   "Des spores uniquement",
+   "Du nombre de stolons"
+  ],
+  "answer": "Des gènes reçus des parents",
+  "en": "Inherited traits depend partly on genes from parents.",
+  "translation": "Inherited traits depend partly on…",
+  "duel_enabled": false,
+  "aliases": [
+   "gènes reçus des parents"
+  ]
+ },
+ {
+  "id": "reproduction-31",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Lequel contient des instructions génétiques ?",
+  "options": [
+   "L'ADN",
+   "Une spore sans matériel génétique",
+   "Le cytoplasme uniquement",
+   "Un stolon uniquement"
+  ],
+  "answer": "L'ADN",
+  "en": "DNA stores genetic instructions.",
+  "translation": "Which contains genetic instructions?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-32",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Un gène sert notamment à fournir…",
+  "options": [
+   "Des instructions pour des caractéristiques",
+   "De l'énergie électrique",
+   "Des spores",
+   "De l'eau"
+  ],
+  "answer": "Des instructions pour des caractéristiques",
+  "en": "Genes carry instructions related to traits.",
+  "translation": "A gene serves in particular to provide…",
+  "duel_enabled": false,
+  "aliases": [
+   "instructions pour des caractéristiques"
+  ]
+ },
+ {
+  "id": "reproduction-33",
+  "unit": "reproduction",
+  "topic": "Génétique",
+  "q": "Quelle structure est constituée d'ADN enroulé et organisé ?",
+  "options": [
+   "Un chromosome",
+   "Un gamète",
+   "Un stolon",
+   "Une spore"
+  ],
+  "answer": "Un chromosome",
+  "en": "A chromosome is an organized DNA structure.",
+  "translation": "What structure consists of organized, coiled DNA?",
+  "duel_enabled": false,
+  "aliases": [
+   "chromosome"
+  ],
+  "visual": "chromosome"
+ },
+ {
+  "id": "reproduction-34",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Que signifie ADN ?",
+  "options": [
+   "Acide désoxyribonucléique",
+   "Acide dynamique naturel",
+   "Atome de noyau",
+   "Acide de nutrition"
+  ],
+  "answer": "Acide désoxyribonucléique",
+  "en": "DNA stands for deoxyribonucleic acid.",
+  "translation": "What does ADN (DNA) stand for?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-35",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quelle forme représente l'ADN ?",
+  "options": [
+   "Une double hélice",
+   "Un cercle plat",
+   "Un cube",
+   "Une ligne droite unique"
+  ],
+  "answer": "Une double hélice",
+  "en": "DNA has a double helix shape.",
+  "translation": "What shape represents DNA?",
+  "duel_enabled": true,
+  "aliases": [
+   "double hélice"
+  ]
+ },
+ {
+  "id": "reproduction-36",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quelle base s'associe à l'adénine (A) ?",
+  "options": [
+   "La thymine (T)",
+   "La cytosine (C)",
+   "La guanine (G)",
+   "L'adénine (A)"
+  ],
+  "answer": "La thymine (T)",
+  "en": "A pairs with T.",
+  "translation": "Which base pairs with adenine (A)?",
+  "duel_enabled": true,
+  "aliases": [
+   "thymine (T)"
+  ]
+ },
+ {
+  "id": "reproduction-37",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quelle base s'associe à la cytosine (C) ?",
+  "options": [
+   "La guanine (G)",
+   "La thymine (T)",
+   "L'adénine (A)",
+   "La cytosine (C)"
+  ],
+  "answer": "La guanine (G)",
+  "en": "C pairs with G.",
+  "translation": "Which base pairs with cytosine (C)?",
+  "duel_enabled": true,
+  "aliases": [
+   "guanine (G)"
+  ]
+ },
+ {
+  "id": "reproduction-38",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quelle base s'associe à la guanine (G) ?",
+  "options": [
+   "La cytosine (C)",
+   "L'adénine (A)",
+   "La thymine (T)",
+   "La guanine (G)"
+  ],
+  "answer": "La cytosine (C)",
+  "en": "G pairs with C.",
+  "translation": "Which base pairs with guanine (G)?",
+  "duel_enabled": true,
+  "aliases": [
+   "cytosine (C)"
+  ]
+ },
+ {
+  "id": "reproduction-39",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quelle base s'associe à la thymine (T) ?",
+  "options": [
+   "L'adénine (A)",
+   "La cytosine (C)",
+   "La guanine (G)",
+   "La thymine (T)"
+  ],
+  "answer": "L'adénine (A)",
+  "en": "T pairs with A.",
+  "translation": "Which base pairs with thymine (T)?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-40",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Dans l'ADN, A, T, C et G sont…",
+  "options": [
+   "Des bases azotées",
+   "Des organes",
+   "Des cellules",
+   "Des chromosomes entiers"
+  ],
+  "answer": "Des bases azotées",
+  "en": "A, T, C and G are nitrogenous bases.",
+  "translation": "In DNA, A, T, C and G are…",
+  "duel_enabled": false,
+  "aliases": [
+   "bases azotées"
+  ]
+ },
+ {
+  "id": "reproduction-41",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quel élément porte le code génétique ?",
+  "options": [
+   "L'ordre des bases dans l'ADN",
+   "La taille du bureau",
+   "La couleur du microscope",
+   "Le nombre de stolons"
+  ],
+  "answer": "L'ordre des bases dans l'ADN",
+  "en": "The order of DNA bases carries genetic information.",
+  "translation": "Which element carries the genetic code?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-42",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Si un brin est A-C-G-T, quel est le brin complémentaire ?",
+  "options": [
+   "T-G-C-A",
+   "A-C-G-T",
+   "G-A-T-C",
+   "C-T-A-G"
+  ],
+  "answer": "T-G-C-A",
+  "en": "Complementary base pairing gives TGCA.",
+  "translation": "If one strand is A-C-G-T, what is the complementary strand?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-43",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Si un brin est T-T-A-C, quel est le brin complémentaire ?",
+  "options": [
+   "A-A-T-G",
+   "T-T-A-C",
+   "G-G-C-T",
+   "C-C-G-A"
+  ],
+  "answer": "A-A-T-G",
+  "en": "T pairs with A and C with G.",
+  "translation": "If one strand is T-T-A-C, what is the complementary strand?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-44",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Un nucléotide d'ADN comprend une base, un sucre et…",
+  "options": [
+   "Un phosphate",
+   "Un chromosome entier",
+   "Un noyau",
+   "Un gamète"
+  ],
+  "answer": "Un phosphate",
+  "en": "A DNA nucleotide contains a base, sugar, and phosphate.",
+  "translation": "A DNA nucleotide consists of a base, a sugar and…",
+  "duel_enabled": true,
+  "aliases": [
+   "phosphate"
+  ]
+ },
+ {
+  "id": "reproduction-45",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Le sucre de l'ADN s'appelle…",
+  "options": [
+   "Désoxyribose",
+   "Glucose",
+   "Lactose",
+   "Amidon"
+  ],
+  "answer": "Désoxyribose",
+  "en": "The DNA sugar is deoxyribose.",
+  "translation": "The sugar in DNA is called…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-46",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quelles sont les deux paires complémentaires ?",
+  "options": [
+   "A–T et C–G",
+   "A–C et T–G",
+   "A–G et C–T",
+   "A–A et C–C"
+  ],
+  "answer": "A–T et C–G",
+  "en": "A–T and C–G are complementary pairs.",
+  "translation": "What are the two complementary pairs?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-47",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "La « double » hélice contient combien de brins ?",
+  "options": [
+   "Deux",
+   "Un",
+   "Trois",
+   "Quatre"
+  ],
+  "answer": "Deux",
+  "en": "A DNA double helix has two strands.",
+  "translation": "How many strands does the double helix contain?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-48",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Quel est le but de la réplication de l'ADN ?",
+  "options": [
+   "Produire deux copies d'ADN",
+   "Former des stolons",
+   "Échanger des gamètes",
+   "Produire des spores"
+  ],
+  "answer": "Produire deux copies d'ADN",
+  "en": "DNA replication copies DNA.",
+  "translation": "What is the purpose of DNA replication?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-49",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Quelle est la première étape de la réplication ?",
+  "options": [
+   "La séparation des deux brins",
+   "La formation de gamètes",
+   "La cytokinèse",
+   "La fécondation"
+  ],
+  "answer": "La séparation des deux brins",
+  "en": "First the two DNA strands separate.",
+  "translation": "What is the first stage of replication?",
+  "duel_enabled": false,
+  "aliases": [
+   "séparation des deux brins"
+  ]
+ },
+ {
+  "id": "reproduction-50",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Pendant la séparation, les liaisons entre les bases…",
+  "options": [
+   "Se brisent",
+   "Se changent en chromosomes",
+   "Créent des spores",
+   "Disparaissent avec le noyau"
+  ],
+  "answer": "Se brisent",
+  "en": "Hydrogen bonds between bases break.",
+  "translation": "During separation, the bonds between bases…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-51",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Après la séparation des brins, que font les nucléotides libres ?",
+  "options": [
+   "Ils s'associent aux bases complémentaires",
+   "Ils quittent tous la cellule",
+   "Ils deviennent des stolons",
+   "Ils forment des gamètes"
+  ],
+  "answer": "Ils s'associent aux bases complémentaires",
+  "en": "Free nucleotides pair with exposed bases.",
+  "translation": "After the strands separate, what do free nucleotides do?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-52",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Après la réplication, on obtient…",
+  "options": [
+   "Deux molécules d'ADN",
+   "Quatre gamètes",
+   "Un seul chromosome sans ADN",
+   "Deux spores"
+  ],
+  "answer": "Deux molécules d'ADN",
+  "en": "Replication produces two DNA molecules.",
+  "translation": "After replication, we obtain…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-53",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Les deux molécules obtenues sont normalement…",
+  "options": [
+   "Identiques à l'original",
+   "Sans bases azotées",
+   "Toujours différentes",
+   "Des protéines"
+  ],
+  "answer": "Identiques à l'original",
+  "en": "DNA copies are normally identical to the original.",
+  "translation": "The two resulting molecules are normally…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-54",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Chaque molécule copiée contient…",
+  "options": [
+   "Un ancien brin et un nouveau brin",
+   "Deux brins entièrement anciens",
+   "Quatre noyaux",
+   "Aucun brin ancien"
+  ],
+  "answer": "Un ancien brin et un nouveau brin",
+  "en": "DNA replication is semiconservative.",
+  "translation": "Each copied molecule contains…",
+  "duel_enabled": false,
+  "aliases": [
+   "ancien brin et un nouveau brin"
+  ]
+ },
+ {
+  "id": "reproduction-55",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Si le brin exposé contient G, quel nucléotide s'ajoute ?",
+  "options": [
+   "C",
+   "A",
+   "T",
+   "G"
+  ],
+  "answer": "C",
+  "en": "C pairs with G during replication.",
+  "translation": "If the exposed strand contains G, which nucleotide is added?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-56",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Si le brin exposé contient A, quel nucléotide s'ajoute ?",
+  "options": [
+   "T",
+   "G",
+   "C",
+   "A"
+  ],
+  "answer": "T",
+  "en": "T pairs with A during replication.",
+  "translation": "If the exposed strand contains A, which nucleotide is added?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-57",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "La réplication de l'ADN a lieu pendant…",
+  "options": [
+   "La phase S",
+   "La télophase",
+   "La cytokinèse",
+   "La phase G0 uniquement"
+  ],
+  "answer": "La phase S",
+  "en": "DNA is copied in S phase.",
+  "translation": "DNA replication takes place during…",
+  "duel_enabled": true,
+  "aliases": [
+   "phase S"
+  ]
+ },
+ {
+  "id": "reproduction-58",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Que signifie G1 ?",
+  "options": [
+   "Première période de croissance",
+   "Première division des gamètes",
+   "Formation de spores",
+   "Séparation des chromatides"
+  ],
+  "answer": "Première période de croissance",
+  "en": "G1 is the first growth period.",
+  "translation": "What does G1 mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-59",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Que signifie S dans le cycle cellulaire ?",
+  "options": [
+   "Synthèse de l'ADN",
+   "Sporulation",
+   "Segmentation",
+   "Séparation du cytoplasme"
+  ],
+  "answer": "Synthèse de l'ADN",
+  "en": "S phase is DNA synthesis.",
+  "translation": "What does S mean in the cell cycle?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-60",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Que signifie G2 ?",
+  "options": [
+   "Deuxième période de croissance",
+   "Deuxième fécondation",
+   "Deuxième spore",
+   "Deuxième gamète"
+  ],
+  "answer": "Deuxième période de croissance",
+  "en": "G2 is the second growth period.",
+  "translation": "What does G2 mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-61",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Quelle phase comprend G1, S et G2 ?",
+  "options": [
+   "L'interphase",
+   "La métaphase",
+   "La cytokinèse",
+   "La télophase"
+  ],
+  "answer": "L'interphase",
+  "en": "Interphase includes G1, S and G2.",
+  "translation": "Which phase includes G1, S and G2?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-62",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "La phase M correspond à…",
+  "options": [
+   "La division cellulaire",
+   "La réplication de l'ADN seulement",
+   "La formation de stolons",
+   "La conjugaison"
+  ],
+  "answer": "La division cellulaire",
+  "en": "M phase is the division phase.",
+  "translation": "The M phase corresponds to…",
+  "duel_enabled": true,
+  "aliases": [
+   "division cellulaire"
+  ]
+ },
+ {
+  "id": "reproduction-63",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Quel est le bon ordre du cycle cellulaire ?",
+  "options": [
+   "G1 → S → G2 → M",
+   "M → S → G1 → G2",
+   "S → M → G2 → G1",
+   "G2 → G1 → M → S"
+  ],
+  "answer": "G1 → S → G2 → M",
+  "en": "The cell cycle goes G1, S, G2, M.",
+  "translation": "What is the correct order of the cell cycle?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-64",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "La division cellulaire permet…",
+  "options": [
+   "La croissance et la réparation",
+   "Seulement la fécondation",
+   "Seulement la sporulation",
+   "La disparition de l'ADN"
+  ],
+  "answer": "La croissance et la réparation",
+  "en": "Cell division supports growth and repair.",
+  "translation": "Cell division enables…",
+  "duel_enabled": false,
+  "aliases": [
+   "croissance et la réparation"
+  ]
+ },
+ {
+  "id": "reproduction-65",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "La cicatrisation dépend notamment…",
+  "options": [
+   "De la division cellulaire",
+   "De la conjugaison seulement",
+   "De la fécondation externe",
+   "Des stolons"
+  ],
+  "answer": "De la division cellulaire",
+  "en": "Cell division helps repair damaged tissues.",
+  "translation": "Healing depends in particular on…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-66",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Que représente G0 sur le schéma du cycle ?",
+  "options": [
+   "Un état hors du cycle actif",
+   "La phase S",
+   "La télophase",
+   "La sporulation"
+  ],
+  "answer": "Un état hors du cycle actif",
+  "en": "G0 is a non-dividing state outside the active cycle.",
+  "translation": "What does G0 represent in the cell-cycle diagram?",
+  "duel_enabled": true,
+  "aliases": [
+   "état hors du cycle actif"
+  ]
+ },
+ {
+  "id": "reproduction-67",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "À quel moment l'ADN est-il dupliqué avant la mitose ?",
+  "options": [
+   "Pendant l'interphase, en S",
+   "Pendant l'anaphase",
+   "Après la cytokinèse uniquement",
+   "Pendant la fécondation"
+  ],
+  "answer": "Pendant l'interphase, en S",
+  "en": "DNA is copied in S phase before mitosis.",
+  "translation": "When is DNA duplicated before mitosis?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-68",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Quel est l'ordre des phases de la mitose ?",
+  "options": [
+   "Prophase → Métaphase → Anaphase → Télophase",
+   "Anaphase → Prophase → Télophase → Métaphase",
+   "Métaphase → Prophase → Anaphase → Télophase",
+   "Télophase → Anaphase → Prophase → Métaphase"
+  ],
+  "answer": "Prophase → Métaphase → Anaphase → Télophase",
+  "en": "Remember PMAT.",
+  "translation": "What is the order of the phases of mitosis?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-69",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "À quelle phase les chromosomes deviennent-ils visibles ?",
+  "options": [
+   "Prophase",
+   "Métaphase",
+   "Anaphase",
+   "Télophase"
+  ],
+  "answer": "Prophase",
+  "en": "Chromosomes condense in prophase.",
+  "translation": "In which phase do chromosomes become visible?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-70",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "À quelle phase les chromosomes s'alignent-ils au milieu ?",
+  "options": [
+   "Métaphase",
+   "Prophase",
+   "Anaphase",
+   "Télophase"
+  ],
+  "answer": "Métaphase",
+  "en": "Chromosomes line up at the middle in metaphase.",
+  "translation": "In which phase do chromosomes line up in the middle?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-71",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "À quelle phase les chromatides sœurs se séparent-elles ?",
+  "options": [
+   "Anaphase",
+   "Prophase",
+   "Métaphase",
+   "Interphase"
+  ],
+  "answer": "Anaphase",
+  "en": "Sister chromatids separate in anaphase.",
+  "translation": "In which phase do sister chromatids separate?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-72",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "À quelle phase les noyaux se reforment-ils ?",
+  "options": [
+   "Télophase",
+   "Métaphase",
+   "Prophase",
+   "Anaphase"
+  ],
+  "answer": "Télophase",
+  "en": "Nuclei reform during telophase.",
+  "translation": "In which phase do the nuclei reform?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-73",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Comment s'appelle la division du cytoplasme ?",
+  "options": [
+   "Cytokinèse",
+   "Réplication",
+   "Conjugaison",
+   "Sporulation"
+  ],
+  "answer": "Cytokinèse",
+  "en": "Cytokinesis divides the cytoplasm.",
+  "translation": "What is division of the cytoplasm called?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-74",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Combien de cellules filles résultent normalement de la mitose suivie de cytokinèse ?",
+  "options": [
+   "Deux",
+   "Quatre",
+   "Une",
+   "Huit"
+  ],
+  "answer": "Deux",
+  "en": "Mitosis and cytokinesis normally produce two daughter cells.",
+  "translation": "How many daughter cells normally result from mitosis followed by cytokinesis?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-75",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Les cellules filles de la mitose sont normalement…",
+  "options": [
+   "Génétiquement identiques",
+   "Toujours différentes",
+   "Sans chromosomes",
+   "Des spores"
+  ],
+  "answer": "Génétiquement identiques",
+  "en": "Mitosis normally produces genetically identical cells.",
+  "translation": "The daughter cells of mitosis are normally…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-76",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Que signifie le M dans PMAT ?",
+  "options": [
+   "Métaphase",
+   "Méiose",
+   "Mutation",
+   "Membrane"
+  ],
+  "answer": "Métaphase",
+  "en": "M stands for metaphase.",
+  "translation": "What does the M in PMAT mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-77",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Que signifie le A dans PMAT ?",
+  "options": [
+   "Anaphase",
+   "ADN",
+   "Allèle",
+   "Asexuée"
+  ],
+  "answer": "Anaphase",
+  "en": "A stands for anaphase.",
+  "translation": "What does the A in PMAT mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-78",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Que signifie le T dans PMAT ?",
+  "options": [
+   "Télophase",
+   "Thymine",
+   "Tumeur",
+   "Tissu"
+  ],
+  "answer": "Télophase",
+  "en": "T stands for telophase.",
+  "translation": "What does the T in PMAT mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-79",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Que signifie le P dans PMAT ?",
+  "options": [
+   "Prophase",
+   "Phosphate",
+   "Protéine",
+   "Parent"
+  ],
+  "answer": "Prophase",
+  "en": "P stands for prophase.",
+  "translation": "What does the P in PMAT mean?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-80",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Pendant la prophase, l'enveloppe nucléaire…",
+  "options": [
+   "Commence à disparaître",
+   "Se forme autour de deux noyaux",
+   "Devient un stolon",
+   "Produit des gamètes"
+  ],
+  "answer": "Commence à disparaître",
+  "en": "The nuclear envelope breaks down in early mitosis.",
+  "translation": "During prophase, the nuclear envelope…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-81",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Pendant l'anaphase, les chromatides migrent…",
+  "options": [
+   "Vers les pôles opposés",
+   "Vers le centre pour s'aligner",
+   "À l'extérieur de la cellule",
+   "Vers le même pôle uniquement"
+  ],
+  "answer": "Vers les pôles opposés",
+  "en": "Sister chromatids move to opposite poles.",
+  "translation": "During anaphase, chromatids move…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-82",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Après la cytokinèse, le cycle cellulaire peut…",
+  "options": [
+   "Recommencer",
+   "Ne jamais recommencer dans aucune cellule",
+   "Devenir une spore automatiquement",
+   "Créer quatre gamètes"
+  ],
+  "answer": "Recommencer",
+  "en": "Cells can begin a new cycle.",
+  "translation": "After cytokinesis, the cell cycle can…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-83",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "La méiose sert à former…",
+  "options": [
+   "Des gamètes",
+   "Des stolons",
+   "Des spores uniquement",
+   "Deux cellules somatiques identiques"
+  ],
+  "answer": "Des gamètes",
+  "en": "Meiosis produces gametes.",
+  "translation": "Meiosis serves to form…",
+  "duel_enabled": true,
+  "aliases": [
+   "gamètes"
+  ]
+ },
+ {
+  "id": "reproduction-84",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Combien de divisions se produisent pendant la méiose ?",
+  "options": [
+   "Deux",
+   "Une",
+   "Trois",
+   "Quatre"
+  ],
+  "answer": "Deux",
+  "en": "Meiosis involves two divisions.",
+  "translation": "How many divisions occur during meiosis?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-85",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Combien de cellules sont produites dans le schéma de méiose ?",
+  "options": [
+   "Quatre",
+   "Deux",
+   "Une",
+   "Huit"
+  ],
+  "answer": "Quatre",
+  "en": "Meiosis normally yields four haploid cells in the simplified diagram.",
+  "translation": "How many cells are produced in the meiosis diagram?",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-86",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Le nombre de chromosomes est… pendant la méiose.",
+  "options": [
+   "Réduit de moitié",
+   "Doublé dans chaque gamète",
+   "Toujours 46 dans chaque gamète humain",
+   "Réduit à zéro"
+  ],
+  "answer": "Réduit de moitié",
+  "en": "Meiosis halves the chromosome number.",
+  "translation": "The chromosome number is… during meiosis.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-87",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Un gamète humain normal possède…",
+  "options": [
+   "23 chromosomes",
+   "46 chromosomes",
+   "92 chromosomes",
+   "2 chromosomes"
+  ],
+  "answer": "23 chromosomes",
+  "en": "Human gametes contain 23 chromosomes.",
+  "translation": "A normal human gamete has…",
+  "duel_enabled": true,
+  "aliases": [
+   "23"
+  ]
+ },
+ {
+  "id": "reproduction-88",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Une cellule somatique humaine possède…",
+  "options": [
+   "46 chromosomes",
+   "23 chromosomes",
+   "12 chromosomes",
+   "4 chromosomes"
+  ],
+  "answer": "46 chromosomes",
+  "en": "Human somatic cells typically have 46 chromosomes.",
+  "translation": "A human somatic cell has…",
+  "duel_enabled": true,
+  "aliases": [
+   "46"
+  ]
+ },
+ {
+  "id": "reproduction-89",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Le terme haploïde est noté…",
+  "options": [
+   "n",
+   "2n",
+   "4n",
+   "0n"
+  ],
+  "answer": "n",
+  "en": "Haploid is represented by n.",
+  "translation": "The haploid term is denoted by…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-90",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Le terme diploïde est noté…",
+  "options": [
+   "2n",
+   "n",
+   "0n",
+   "3n"
+  ],
+  "answer": "2n",
+  "en": "Diploid is represented by 2n.",
+  "translation": "The diploid term is denoted by…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-91",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Un spermatozoïde de 23 chromosomes et un ovule de 23 donnent…",
+  "options": [
+   "Un zygote de 46 chromosomes",
+   "Un zygote de 23 chromosomes",
+   "Quatre cellules de 46 chromosomes",
+   "Une spore"
+  ],
+  "answer": "Un zygote de 46 chromosomes",
+  "en": "Fertilization restores the diploid number.",
+  "translation": "A sperm with 23 chromosomes and an egg with 23 give…",
+  "duel_enabled": true,
+  "aliases": [
+   "zygote de 46 chromosomes"
+  ]
+ },
+ {
+  "id": "reproduction-92",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Les chromosomes homologues ont…",
+  "options": [
+   "Une forme et des gènes correspondants",
+   "Toujours des gènes complètement différents",
+   "Aucun centromère",
+   "Aucun ADN"
+  ],
+  "answer": "Une forme et des gènes correspondants",
+  "en": "Homologous chromosomes carry corresponding genes.",
+  "translation": "Homologous chromosomes have…",
+  "duel_enabled": false,
+  "aliases": [
+   "forme et des gènes correspondants"
+  ]
+ },
+ {
+  "id": "reproduction-93",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "La méiose est surtout associée à…",
+  "options": [
+   "La reproduction sexuée",
+   "La fission binaire",
+   "La croissance des ongles",
+   "La cicatrisation"
+  ],
+  "answer": "La reproduction sexuée",
+  "en": "Meiosis is involved in sexual reproduction.",
+  "translation": "Meiosis is mainly associated with…",
+  "duel_enabled": false,
+  "aliases": [
+   "reproduction sexuée"
+  ]
+ },
+ {
+  "id": "reproduction-94",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Lors de la première division méiotique, on sépare…",
+  "options": [
+   "Les chromosomes homologues",
+   "Tous les nucléotides",
+   "Les stolons",
+   "Les noyaux des bactéries"
+  ],
+  "answer": "Les chromosomes homologues",
+  "en": "Homologous chromosomes separate in meiosis I.",
+  "translation": "During the first meiotic division, what separates?",
+  "duel_enabled": false,
+  "aliases": [
+   "chromosomes homologues"
+  ]
+ },
+ {
+  "id": "reproduction-95",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Lors de la deuxième division méiotique, on sépare…",
+  "options": [
+   "Les chromatides sœurs",
+   "Les deux parents",
+   "Les cellules bactériennes",
+   "Les spores"
+  ],
+  "answer": "Les chromatides sœurs",
+  "en": "Sister chromatids separate in meiosis II.",
+  "translation": "During the second meiotic division, what separates?",
+  "duel_enabled": false,
+  "aliases": [
+   "chromatides sœurs"
+  ]
+ },
+ {
+  "id": "reproduction-96",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Une cellule germinale est liée à…",
+  "options": [
+   "La formation des gamètes",
+   "La réparation de la peau seulement",
+   "La photosynthèse",
+   "La formation de stolons"
+  ],
+  "answer": "La formation des gamètes",
+  "en": "Germ cells give rise to gametes.",
+  "translation": "A germ cell is related to…",
+  "duel_enabled": false,
+  "aliases": [
+   "formation des gamètes"
+  ]
+ },
+ {
+  "id": "reproduction-97",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Une erreur de séparation des chromosomes s'appelle…",
+  "options": [
+   "Ségrégation anormale",
+   "Fission binaire",
+   "Bourgeonnement",
+   "Réplication normale"
+  ],
+  "answer": "Ségrégation anormale",
+  "en": "Nondisjunction is abnormal chromosome separation.",
+  "translation": "An error in chromosome separation is called…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-98",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Une erreur de séparation peut créer un gamète avec…",
+  "options": [
+   "Un chromosome en plus ou en moins",
+   "Toujours 46 chromosomes normaux",
+   "Aucun ADN dans tous les cas",
+   "Des stolons"
+  ],
+  "answer": "Un chromosome en plus ou en moins",
+  "en": "Nondisjunction can change chromosome number.",
+  "translation": "A separation error can create a gamete with…",
+  "duel_enabled": false,
+  "aliases": [
+   "chromosome en plus ou en moins"
+  ]
+ },
+ {
+  "id": "reproduction-99",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Un chromosome supplémentaire à la paire 21 correspond à…",
+  "options": [
+   "La trisomie 21",
+   "Le syndrome de Turner",
+   "Le syndrome de Klinefelter",
+   "La sporulation"
+  ],
+  "answer": "La trisomie 21",
+  "en": "Trisomy 21 means three copies of chromosome 21.",
+  "translation": "An extra chromosome in pair 21 corresponds to…",
+  "duel_enabled": true,
+  "aliases": [
+   "trisomie 21"
+  ]
+ },
+ {
+  "id": "reproduction-100",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Une personne avec un seul chromosome X (XO) est associée au…",
+  "options": [
+   "Syndrome de Turner",
+   "Syndrome de Klinefelter",
+   "Bourgeonnement",
+   "Fission binaire"
+  ],
+  "answer": "Syndrome de Turner",
+  "en": "Turner syndrome is associated with monosomy X.",
+  "translation": "A person with only one X chromosome (XO) is associated with…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-101",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "La combinaison XXY est associée au…",
+  "options": [
+   "Syndrome de Klinefelter",
+   "Syndrome de Turner",
+   "Syndrome de Down",
+   "La mitose"
+  ],
+  "answer": "Syndrome de Klinefelter",
+  "en": "Klinefelter syndrome is commonly associated with XXY.",
+  "translation": "The XXY combination is associated with…",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-102",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Comment s'appelle l'image organisée des chromosomes d'une cellule ?",
+  "options": [
+   "Un caryotype",
+   "Un stolon",
+   "Une spore",
+   "Une hélice libre"
+  ],
+  "answer": "Un caryotype",
+  "en": "A karyotype is an arranged image of chromosomes.",
+  "translation": "What is the organized image of a cell’s chromosomes called?",
+  "duel_enabled": true,
+  "aliases": [
+   "caryotype"
+  ]
+ },
+ {
+  "id": "reproduction-103",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "À quoi sert un caryotype ?",
+  "options": [
+   "À observer le nombre et l'organisation des chromosomes",
+   "À mesurer le pH du sang",
+   "À identifier les spores",
+   "À mesurer la vitesse de mitose"
+  ],
+  "answer": "À observer le nombre et l'organisation des chromosomes",
+  "en": "A karyotype can reveal chromosome number differences.",
+  "translation": "What is a karyotype used for?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-104",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Un gamète de 24 chromosomes fusionne avec un gamète normal de 23. Le zygote aura…",
+  "options": [
+   "47 chromosomes",
+   "46 chromosomes",
+   "23 chromosomes",
+   "24 chromosomes"
+  ],
+  "answer": "47 chromosomes",
+  "en": "24 plus 23 equals 47.",
+  "translation": "A gamete with 24 chromosomes fuses with a normal gamete of 23. The zygote will have…",
+  "duel_enabled": true,
+  "aliases": [
+   "47"
+  ]
+ },
+ {
+  "id": "reproduction-105",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "Un gamète de 22 chromosomes fusionne avec un gamète normal de 23. Le zygote aura…",
+  "options": [
+   "45 chromosomes",
+   "46 chromosomes",
+   "47 chromosomes",
+   "23 chromosomes"
+  ],
+  "answer": "45 chromosomes",
+  "en": "22 plus 23 equals 45.",
+  "translation": "A gamete with 22 chromosomes fuses with a normal gamete of 23. The zygote will have…",
+  "duel_enabled": true,
+  "aliases": [
+   "45"
+  ]
+ },
+ {
+  "id": "reproduction-106",
+  "unit": "reproduction",
+  "topic": "Méiose atypique",
+  "q": "La ségrégation anormale se produit pendant…",
+  "options": [
+   "La méiose",
+   "La reproduction végétative",
+   "La sporulation",
+   "La conjugaison uniquement"
+  ],
+  "answer": "La méiose",
+  "en": "The worksheet discusses abnormal separation in meiosis.",
+  "translation": "Abnormal segregation occurs during…",
+  "duel_enabled": true,
+  "aliases": [
+   "méiose"
+  ]
+ },
+ {
+  "id": "reproduction-107",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Qu'est-ce qu'un allèle ?",
+  "options": [
+   "Une forme alternative d'un gène",
+   "Un chromosome complet",
+   "Un organe",
+   "Une spore"
+  ],
+  "answer": "Une forme alternative d'un gène",
+  "en": "An allele is a variant of a gene.",
+  "translation": "What is an allele?",
+  "duel_enabled": false,
+  "aliases": [
+   "forme alternative d'un gène"
+  ]
+ },
+ {
+  "id": "reproduction-108",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Un individu reçoit généralement pour un gène autosomique…",
+  "options": [
+   "Un allèle de chaque parent",
+   "Deux allèles de sa mère seulement",
+   "Aucun allèle",
+   "Quatre allèles de chaque parent"
+  ],
+  "answer": "Un allèle de chaque parent",
+  "en": "A person typically inherits one allele from each parent.",
+  "translation": "An individual generally receives, for an autosomal gene…",
+  "duel_enabled": false,
+  "aliases": [
+   "allèle de chaque parent"
+  ]
+ },
+ {
+  "id": "reproduction-109",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Dans le modèle de la fiche, B représente…",
+  "options": [
+   "L'allèle dominant",
+   "L'allèle récessif",
+   "Un chromosome sans ADN",
+   "Une mutation toujours dangereuse"
+  ],
+  "answer": "L'allèle dominant",
+  "en": "Capital B is the dominant allele in the worksheet model.",
+  "translation": "In the worksheet model, B represents…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-110",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Dans le modèle de la fiche, b représente…",
+  "options": [
+   "L'allèle récessif",
+   "L'allèle dominant",
+   "Une spore",
+   "Un gamète"
+  ],
+  "answer": "L'allèle récessif",
+  "en": "Lowercase b is recessive in the worksheet model.",
+  "translation": "In the worksheet model, b represents…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-111",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Dans le modèle simple de la fiche, Bb exprime…",
+  "options": [
+   "Le trait dominant",
+   "Toujours le trait récessif",
+   "Aucun trait",
+   "Deux traits invisibles"
+  ],
+  "answer": "Le trait dominant",
+  "en": "A dominant allele masks the recessive allele in this simple model.",
+  "translation": "In the simple worksheet model, Bb expresses…",
+  "duel_enabled": false,
+  "aliases": [
+   "trait dominant"
+  ]
+ },
+ {
+  "id": "reproduction-112",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Dans le modèle simple de la fiche, bb exprime…",
+  "options": [
+   "Le trait récessif",
+   "Toujours le trait dominant",
+   "Aucun trait",
+   "Une trisomie"
+  ],
+  "answer": "Le trait récessif",
+  "en": "Two recessive alleles express the recessive trait.",
+  "translation": "In the simple worksheet model, bb expresses…",
+  "duel_enabled": false,
+  "aliases": [
+   "trait récessif"
+  ]
+ },
+ {
+  "id": "reproduction-113",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Pour le croisement Bb × bb, quelle proportion est Bb ?",
+  "options": [
+   "50 %",
+   "0 %",
+   "25 %",
+   "100 %"
+  ],
+  "answer": "50 %",
+  "en": "Half the boxes in this Punnett square are Bb.",
+  "translation": "For the cross Bb × bb, what proportion is Bb?",
+  "duel_enabled": true,
+  "aliases": [
+   "50"
+  ]
+ },
+ {
+  "id": "reproduction-114",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Pour le croisement Bb × bb, quelle proportion est bb ?",
+  "options": [
+   "50 %",
+   "0 %",
+   "25 %",
+   "100 %"
+  ],
+  "answer": "50 %",
+  "en": "Half the boxes are bb.",
+  "translation": "For the cross Bb × bb, what proportion is bb?",
+  "duel_enabled": true,
+  "aliases": [
+   "50"
+  ]
+ },
+ {
+  "id": "reproduction-115",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Comment s'appelle le tableau utilisé pour prévoir des combinaisons d'allèles ?",
+  "options": [
+   "Un échiquier de Punnett",
+   "Un caryotype",
+   "Un cycle cellulaire",
+   "Une double hélice"
+  ],
+  "answer": "Un échiquier de Punnett",
+  "en": "A Punnett square predicts allele combinations.",
+  "translation": "What is the table used to predict allele combinations called?",
+  "duel_enabled": true,
+  "aliases": [
+   "échiquier de Punnett"
+  ]
+ },
+ {
+  "id": "reproduction-116",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Un allèle dominant peut masquer…",
+  "options": [
+   "Un allèle récessif",
+   "Tous les chromosomes",
+   "Le noyau",
+   "Le cytoplasme"
+  ],
+  "answer": "Un allèle récessif",
+  "en": "Dominant alleles can mask recessive alleles in a simple model.",
+  "translation": "A dominant allele can mask…",
+  "duel_enabled": false,
+  "aliases": [
+   "allèle récessif"
+  ]
+ },
+ {
+  "id": "reproduction-117",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Qu'est-ce qu'une mutation ?",
+  "options": [
+   "Un changement permanent dans la séquence d'ADN",
+   "Une division cellulaire toujours normale",
+   "Un stolon",
+   "Une cellule sans noyau"
+  ],
+  "answer": "Un changement permanent dans la séquence d'ADN",
+  "en": "A mutation is a lasting DNA sequence change.",
+  "translation": "What is a mutation?",
+  "duel_enabled": false,
+  "aliases": [
+   "changement permanent dans la séquence d'ADN"
+  ]
+ },
+ {
+  "id": "reproduction-118",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Une mutation peut avoir un effet…",
+  "options": [
+   "Positif, négatif ou nul",
+   "Toujours négatif",
+   "Toujours positif",
+   "Toujours mortel"
+  ],
+  "answer": "Positif, négatif ou nul",
+  "en": "Mutations can be beneficial, harmful or neutral.",
+  "translation": "A mutation can have an effect that is…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-119",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Les mutations contribuent notamment…",
+  "options": [
+   "À la variation génétique",
+   "À supprimer toute variation",
+   "À empêcher l'évolution",
+   "À produire des stolons"
+  ],
+  "answer": "À la variation génétique",
+  "en": "Mutations create genetic variation.",
+  "translation": "Mutations contribute in particular to…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-120",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Une mutation dans une cellule reproductrice peut…",
+  "options": [
+   "Être transmise à la descendance",
+   "Toujours disparaître immédiatement",
+   "Créer automatiquement un cancer",
+   "Supprimer tous les chromosomes"
+  ],
+  "answer": "Être transmise à la descendance",
+  "en": "Germline mutations can be inherited.",
+  "translation": "A mutation in a reproductive cell can…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-121",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Quel facteur cité peut provoquer des mutations ?",
+  "options": [
+   "Les radiations",
+   "Les stolons",
+   "La métaphase normale",
+   "La cytokinèse normale"
+  ],
+  "answer": "Les radiations",
+  "en": "Radiation can damage DNA.",
+  "translation": "What cited factor can cause mutations?",
+  "duel_enabled": false,
+  "aliases": [
+   "radiations"
+  ]
+ },
+ {
+  "id": "reproduction-122",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Quel autre facteur cité peut être cancérigène ?",
+  "options": [
+   "Certaines substances chimiques",
+   "Toutes les molécules d'eau",
+   "Tous les gènes",
+   "Les chromosomes homologues"
+  ],
+  "answer": "Certaines substances chimiques",
+  "en": "Some chemicals are carcinogens.",
+  "translation": "What other cited factor can be carcinogenic?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-123",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Certains virus peuvent être…",
+  "options": [
+   "Cancérigènes",
+   "Des stolons",
+   "Des gamètes",
+   "Des bases azotées"
+  ],
+  "answer": "Cancérigènes",
+  "en": "Some viruses can contribute to cancer risk.",
+  "translation": "Some viruses can be…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-124",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Les mutations peuvent jouer un rôle dans…",
+  "options": [
+   "L'évolution",
+   "La disparition de tout ADN",
+   "La suppression de toute diversité",
+   "La fission binaire seulement"
+  ],
+  "answer": "L'évolution",
+  "en": "Mutation is one source of variation used by evolution.",
+  "translation": "Mutations can play a role in…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-125",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Le changement d'une base de l'ADN peut être…",
+  "options": [
+   "Une mutation",
+   "Une fécondation",
+   "Une cytokinèse",
+   "Une sporulation"
+  ],
+  "answer": "Une mutation",
+  "en": "Changing a DNA base can be a mutation.",
+  "translation": "A change in one DNA base can be…",
+  "duel_enabled": false,
+  "aliases": [
+   "mutation"
+  ]
+ },
+ {
+  "id": "reproduction-126",
+  "unit": "reproduction",
+  "topic": "Mutations",
+  "q": "Une mutation n'est pas nécessairement…",
+  "options": [
+   "Nuisible",
+   "Permanente",
+   "Un changement d'ADN",
+   "Une modification de séquence"
+  ],
+  "answer": "Nuisible",
+  "en": "Not every mutation is harmful.",
+  "translation": "A mutation is not necessarily…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-127",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Le cancer implique souvent…",
+  "options": [
+   "Une division cellulaire incontrôlée",
+   "Une division toujours normale",
+   "La formation de stolons",
+   "Une fécondation externe"
+  ],
+  "answer": "Une division cellulaire incontrôlée",
+  "en": "Cancer involves uncontrolled cell growth.",
+  "translation": "Cancer often involves…",
+  "duel_enabled": false,
+  "aliases": [
+   "division cellulaire incontrôlée"
+  ]
+ },
+ {
+  "id": "reproduction-128",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Qu'est-ce qu'une tumeur ?",
+  "options": [
+   "Une masse de cellules qui prolifèrent",
+   "Un seul nucléotide",
+   "Un gamète",
+   "Un stolon"
+  ],
+  "answer": "Une masse de cellules qui prolifèrent",
+  "en": "A tumor is a mass of proliferating cells.",
+  "translation": "What is a tumor?",
+  "duel_enabled": true,
+  "aliases": [
+   "masse de cellules qui prolifèrent"
+  ]
+ },
+ {
+  "id": "reproduction-129",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Une tumeur bénigne est généralement…",
+  "options": [
+   "Non cancéreuse",
+   "Toujours métastatique",
+   "Une spore",
+   "Un gamète"
+  ],
+  "answer": "Non cancéreuse",
+  "en": "Benign tumors are noncancerous.",
+  "translation": "A benign tumor is generally…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-130",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Une tumeur maligne est…",
+  "options": [
+   "Cancéreuse",
+   "Toujours inoffensive",
+   "Un chromosome",
+   "Une base azotée"
+  ],
+  "answer": "Cancéreuse",
+  "en": "Malignant tumors are cancerous.",
+  "translation": "A malignant tumor is…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-131",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Quelle tumeur peut envahir d'autres tissus ?",
+  "options": [
+   "Une tumeur maligne",
+   "Une tumeur bénigne dans tous les cas",
+   "Un nucléotide",
+   "Un gamète"
+  ],
+  "answer": "Une tumeur maligne",
+  "en": "Malignant tumors can invade other tissues.",
+  "translation": "Which tumor can invade other tissues?",
+  "duel_enabled": true,
+  "aliases": [
+   "tumeur maligne"
+  ]
+ },
+ {
+  "id": "reproduction-132",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Dans les notes, les cellules cancéreuses présentent souvent…",
+  "options": [
+   "Des tailles et formes variables",
+   "Toutes exactement la même taille",
+   "Aucun noyau dans tous les cas",
+   "Aucun ADN"
+  ],
+  "answer": "Des tailles et formes variables",
+  "en": "Cancer cells often vary in size and shape.",
+  "translation": "In the notes, cancer cells often show…",
+  "duel_enabled": false,
+  "aliases": [
+   "tailles et formes variables"
+  ]
+ },
+ {
+  "id": "reproduction-133",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Quel signe est illustré dans le tableau des cellules cancéreuses ?",
+  "options": [
+   "De nombreuses cellules en division",
+   "Aucune division",
+   "Des stolons",
+   "Des spores"
+  ],
+  "answer": "De nombreuses cellules en division",
+  "en": "The notes show many dividing cancer cells.",
+  "translation": "What sign is illustrated in the cancer-cell table?",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-134",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Quel autre signe est illustré ?",
+  "options": [
+   "Un arrangement désorganisé",
+   "Un ordre toujours parfait",
+   "Des gamètes identiques",
+   "Une double hélice externe"
+  ],
+  "answer": "Un arrangement désorganisé",
+  "en": "Cancer tissue can appear disorganized.",
+  "translation": "What other sign is illustrated?",
+  "duel_enabled": false,
+  "aliases": [
+   "arrangement désorganisé"
+  ]
+ },
+ {
+  "id": "reproduction-135",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Les agents cancérigènes peuvent…",
+  "options": [
+   "Augmenter le risque de cancer",
+   "Toujours guérir le cancer",
+   "Créer des stolons",
+   "Supprimer toutes les mutations"
+  ],
+  "answer": "Augmenter le risque de cancer",
+  "en": "Carcinogens increase cancer risk.",
+  "translation": "Carcinogens can…",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-136",
+  "unit": "reproduction",
+  "topic": "Cancer",
+  "q": "Dans les notes, quel type de rayonnement est cité comme agent cancérigène ?",
+  "options": [
+   "Les radiations",
+   "La lumière de lecture ordinaire",
+   "Les ondes sonores",
+   "La chaleur corporelle normale"
+  ],
+  "answer": "Les radiations",
+  "en": "Radiation is listed as a carcinogen category.",
+  "translation": "In the notes, which type of radiation is cited as a carcinogen?",
+  "duel_enabled": false,
+  "aliases": [
+   "radiations"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-01",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Dans un étang, lequel est un facteur abiotique qui peut changer avec les saisons ?",
+  "translation": "In a pond, which abiotic factor can change with the seasons?",
+  "options": [
+   "La température de l’eau",
+   "Les grenouilles",
+   "Les algues",
+   "Les bactéries"
+  ],
+  "answer": "La température de l’eau",
+  "en": "Temperature is nonliving and can vary by season.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-02",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Quel exemple représente une population et non une communauté ?",
+  "translation": "Which example represents a population rather than a community?",
+  "options": [
+   "Tous les mulots d’un champ",
+   "Les mulots et les chouettes",
+   "Les arbres et les insectes",
+   "Tous les êtres vivants d’une forêt"
+  ],
+  "answer": "Tous les mulots d’un champ",
+  "en": "A population contains individuals of one species in the same area.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-03",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Quel exemple comprend des éléments biotiques ET abiotiques ?",
+  "translation": "Which example includes both biotic and abiotic elements?",
+  "options": [
+   "Un arbre et la lumière",
+   "Une souris et un renard",
+   "L’eau et une roche",
+   "Deux oiseaux"
+  ],
+  "answer": "Un arbre et la lumière",
+  "en": "A tree is living; light is nonliving.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-04",
+  "unit": "ecosystems",
+  "topic": "Compétition",
+  "q": "Deux renards chassent le même lapin. Quel type de compétition ?",
+  "translation": "Two foxes hunt the same rabbit. What kind of competition?",
+  "options": [
+   "Intraspécifique",
+   "Interspécifique",
+   "Bioamplification",
+   "Sporulation"
+  ],
+  "answer": "Intraspécifique",
+  "en": "The foxes belong to the same species.",
+  "duel_enabled": true,
+  "aliases": [
+   "compétition intraspécifique"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-05",
+  "unit": "ecosystems",
+  "topic": "Compétition",
+  "q": "Une chouette et un serpent chassent des souris. Quel type de compétition ?",
+  "translation": "An owl and a snake hunt mice. What type of competition?",
+  "options": [
+   "Interspécifique",
+   "Intraspécifique",
+   "Décomposition",
+   "Reproduction végétative"
+  ],
+  "answer": "Interspécifique",
+  "en": "Different species compete for the same resource.",
+  "duel_enabled": true,
+  "aliases": [
+   "compétition interspécifique"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-06",
+  "unit": "ecosystems",
+  "topic": "Adaptation",
+  "q": "Quel exemple illustre une adaptation physique ?",
+  "translation": "Which example illustrates a physical adaptation?",
+  "options": [
+   "Le camouflage du caméléon",
+   "La disparition de toutes les proies",
+   "La température de l’eau",
+   "La formation d’un réseau alimentaire"
+  ],
+  "answer": "Le camouflage du caméléon",
+  "en": "Camouflage is a characteristic that can help an organism survive.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-07",
+  "unit": "ecosystems",
+  "topic": "Adaptation",
+  "q": "Quel exemple illustre une adaptation comportementale ?",
+  "translation": "Which example illustrates a behavioral adaptation?",
+  "options": [
+   "Un animal se cache pour éviter un prédateur",
+   "La présence d’une roche",
+   "La taille d’une flaque",
+   "Un changement de température"
+  ],
+  "answer": "Un animal se cache pour éviter un prédateur",
+  "en": "A behavior is an action an organism performs.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-08",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Dans le schéma, quel organisme est la proie de la musaraigne ?",
+  "translation": "In the diagram, which organism is the shrew’s prey?",
+  "options": [
+   "Le criquet",
+   "Le hibou",
+   "L’herbe",
+   "La musaraigne"
+  ],
+  "answer": "Le criquet",
+  "en": "The arrow from grasshopper to shrew means the grasshopper is eaten by the shrew.",
+  "duel_enabled": true,
+  "aliases": [
+   "criquet"
+  ],
+  "visual": "chain"
+ },
+ {
+  "id": "ecosystems-v4-09",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Dans le schéma, quel organisme est le producteur ?",
+  "translation": "In the diagram, which organism is the producer?",
+  "options": [
+   "L’herbe",
+   "Le criquet",
+   "La musaraigne",
+   "Le hibou"
+  ],
+  "answer": "L’herbe",
+  "en": "Grass produces its own organic matter.",
+  "duel_enabled": true,
+  "aliases": [
+   "herbe"
+  ],
+  "visual": "chain"
+ },
+ {
+  "id": "ecosystems-v4-10",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Dans le schéma, quel organisme est le consommateur tertiaire ?",
+  "translation": "In the diagram, which organism is the tertiary consumer?",
+  "options": [
+   "Le hibou",
+   "La musaraigne",
+   "Le criquet",
+   "L’herbe"
+  ],
+  "answer": "Le hibou",
+  "en": "The owl occupies the fourth trophic level.",
+  "duel_enabled": true,
+  "aliases": [
+   "hibou"
+  ],
+  "visual": "chain"
+ },
+ {
+  "id": "ecosystems-v4-11",
+  "unit": "ecosystems",
+  "topic": "Chaînes alimentaires",
+  "q": "Si les criquets disparaissent dans ce schéma, quelle conséquence est la plus directe ?",
+  "translation": "If grasshoppers disappear in this diagram, what is the most direct consequence?",
+  "options": [
+   "Les musaraignes ont moins de nourriture",
+   "L’herbe disparaît immédiatement",
+   "Les hiboux deviennent producteurs",
+   "Les musaraignes produisent leur propre nourriture"
+  ],
+  "answer": "Les musaraignes ont moins de nourriture",
+  "en": "Shrews lose a food source. Real food webs may offer alternatives.",
+  "duel_enabled": false,
+  "aliases": [],
+  "visual": "chain"
+ },
+ {
+  "id": "ecosystems-v4-12",
+  "unit": "ecosystems",
+  "topic": "Réseaux alimentaires",
+  "q": "Si deux chaînes alimentaires partagent le lapin, quel terme décrit leur ensemble ?",
+  "translation": "If two food chains share the rabbit, what term describes the combined chains?",
+  "options": [
+   "Un réseau alimentaire",
+   "Un biome abiotique",
+   "Une seule population",
+   "Une pyramide inversée"
+  ],
+  "answer": "Un réseau alimentaire",
+  "en": "Interconnected chains form a food web.",
+  "duel_enabled": true,
+  "aliases": [
+   "réseau alimentaire"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-13",
+  "unit": "ecosystems",
+  "topic": "Réseaux alimentaires",
+  "q": "Pourquoi une flèche part-elle d’une feuille vers une chenille ?",
+  "translation": "Why does an arrow go from a leaf to a caterpillar?",
+  "options": [
+   "La feuille est mangée par la chenille",
+   "La feuille mange la chenille",
+   "La chenille produit la feuille",
+   "Les deux sont des prédateurs"
+  ],
+  "answer": "La feuille est mangée par la chenille",
+  "en": "Arrows show the direction of food and energy transfer.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-14",
+  "unit": "ecosystems",
+  "topic": "Niveaux trophiques",
+  "q": "Un animal mange uniquement des producteurs dans une chaîne. Quel est son niveau ?",
+  "translation": "An animal eats only producers in a chain. What is its level?",
+  "options": [
+   "Consommateur primaire",
+   "Consommateur secondaire",
+   "Consommateur tertiaire",
+   "Producteur"
+  ],
+  "answer": "Consommateur primaire",
+  "en": "Primary consumers eat producers.",
+  "duel_enabled": true,
+  "aliases": [
+   "consommateur primaire"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-15",
+  "unit": "ecosystems",
+  "topic": "Niveaux trophiques",
+  "q": "Un renard mange une souris qui a mangé des graines. Quel est le niveau du renard dans cette chaîne ?",
+  "translation": "A fox eats a mouse that ate seeds. What level is the fox in this chain?",
+  "options": [
+   "Consommateur secondaire",
+   "Consommateur primaire",
+   "Producteur",
+   "Décomposeur"
+  ],
+  "answer": "Consommateur secondaire",
+  "en": "Seeds → mouse → fox: the fox is secondary.",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-16",
+  "unit": "ecosystems",
+  "topic": "Pyramide d’énergie",
+  "q": "Quel étage de la pyramide représente les producteurs ?",
+  "translation": "Which pyramid level represents producers?",
+  "options": [
+   "Le plus large, à la base",
+   "Le plus petit, au sommet",
+   "Le deuxième en partant du sommet",
+   "Tous les étages"
+  ],
+  "answer": "Le plus large, à la base",
+  "en": "The base contains producers and the most available energy.",
+  "duel_enabled": false,
+  "aliases": [],
+  "visual": "pyramid"
+ },
+ {
+  "id": "ecosystems-v4-17",
+  "unit": "ecosystems",
+  "topic": "Pyramide d’énergie",
+  "q": "Pourquoi la pyramide d’énergie devient-elle plus étroite vers le sommet ?",
+  "translation": "Why does the energy pyramid get narrower toward the top?",
+  "options": [
+   "Moins d’énergie est disponible à chaque transfert",
+   "Les prédateurs fabriquent toute leur énergie",
+   "Les producteurs ne contiennent pas d’énergie",
+   "L’énergie double à chaque transfert"
+  ],
+  "answer": "Moins d’énergie est disponible à chaque transfert",
+  "en": "Only about 10% is transferred to the next trophic level.",
+  "duel_enabled": false,
+  "aliases": [],
+  "visual": "pyramid"
+ },
+ {
+  "id": "ecosystems-v4-18",
+  "unit": "ecosystems",
+  "topic": "Pyramide d’énergie",
+  "q": "Un consommateur primaire reçoit 80 unités. Combien reçoit environ le consommateur secondaire ?",
+  "translation": "A primary consumer receives 80 units. About how many does the secondary consumer receive?",
+  "options": [
+   "8 unités",
+   "80 unités",
+   "800 unités",
+   "0,8 unité"
+  ],
+  "answer": "8 unités",
+  "en": "10% of 80 is 8.",
+  "duel_enabled": true,
+  "aliases": [
+   "8"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-19",
+  "unit": "ecosystems",
+  "topic": "Pyramide d’énergie",
+  "q": "Si 2 unités atteignent le consommateur tertiaire, environ combien en avaient les producteurs ?",
+  "translation": "If 2 units reach the tertiary consumer, about how many did producers have?",
+  "options": [
+   "2 000 unités",
+   "200 unités",
+   "20 unités",
+   "2 unités"
+  ],
+  "answer": "2 000 unités",
+  "en": "Three 10% transfers mean 0.1% of producer energy reaches the tertiary consumer.",
+  "duel_enabled": true,
+  "aliases": [
+   "2000",
+   "2 000"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-20",
+  "unit": "ecosystems",
+  "topic": "Décomposeurs",
+  "q": "Pourquoi les champignons qui décomposent les feuilles sont-ils importants pour les producteurs ?",
+  "translation": "Why are fungi that decompose leaves important to producers?",
+  "options": [
+   "Ils recyclent les nutriments",
+   "Ils remplacent la lumière",
+   "Ils empêchent toute compétition",
+   "Ils transforment les producteurs en prédateurs"
+  ],
+  "answer": "Ils recyclent les nutriments",
+  "en": "Decomposers recycle matter and make nutrients available.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "ecosystems-v4-21",
+  "unit": "ecosystems",
+  "topic": "Bioamplification",
+  "q": "Dans une chaîne aquatique, des poissons mangent beaucoup de petits organismes contaminés. Quel processus peut augmenter la concentration chez les poissons ?",
+  "translation": "In an aquatic chain, fish eat many contaminated small organisms. What process can raise the concentration in fish?",
+  "options": [
+   "Bioamplification",
+   "Photosynthèse",
+   "Fission binaire",
+   "Compétition intraspécifique"
+  ],
+  "answer": "Bioamplification",
+  "en": "Persistent contaminants may become more concentrated up a food chain.",
+  "duel_enabled": true,
+  "aliases": [
+   "biomagnification"
+  ]
+ },
+ {
+  "id": "ecosystems-v4-22",
+  "unit": "ecosystems",
+  "topic": "Vocabulaire",
+  "q": "Un ensemble de plusieurs écosystèmes ayant des conditions semblables forme quoi ?",
+  "translation": "A group of ecosystems with similar conditions forms what?",
+  "options": [
+   "Un biome",
+   "Une population",
+   "Un seul organisme",
+   "Une proie"
+  ],
+  "answer": "Un biome",
+  "en": "A biome is a broad ecological region.",
+  "duel_enabled": true,
+  "aliases": [
+   "biome"
+  ]
+ },
+ {
+  "id": "reproduction-v4-23",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Dans le schéma, quelle structure contient le matériel génétique ?",
+  "translation": "In the diagram, which structure contains genetic material?",
+  "options": [
+   "Le chromosome",
+   "La membrane cellulaire seule",
+   "Le cytoplasme seul",
+   "Le milieu extérieur"
+  ],
+  "answer": "Le chromosome",
+  "en": "Chromosomes contain organized DNA.",
+  "duel_enabled": true,
+  "aliases": [
+   "chromosome"
+  ],
+  "visual": "chromosome"
+ },
+ {
+  "id": "reproduction-v4-24",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Dans un chromosome dupliqué, comment appelle-t-on les deux copies reliées ?",
+  "translation": "In a duplicated chromosome, what are the two connected copies called?",
+  "options": [
+   "Les chromatides sœurs",
+   "Deux gamètes",
+   "Deux zygotes",
+   "Deux noyaux"
+  ],
+  "answer": "Les chromatides sœurs",
+  "en": "The duplicated chromosome consists of two sister chromatids.",
+  "duel_enabled": true,
+  "aliases": [
+   "chromatides soeurs"
+  ],
+  "visual": "chromosome"
+ },
+ {
+  "id": "reproduction-v4-25",
+  "unit": "reproduction",
+  "topic": "ADN",
+  "q": "Quel brin complète G-A-T-C-C ?",
+  "translation": "Which strand complements G-A-T-C-C?",
+  "options": [
+   "C-T-A-G-G",
+   "G-A-T-C-C",
+   "A-G-C-T-T",
+   "T-C-G-A-A"
+  ],
+  "answer": "C-T-A-G-G",
+  "en": "Pair G with C and A with T.",
+  "duel_enabled": true,
+  "aliases": [
+   "CTAGG",
+   "C T A G G"
+  ]
+ },
+ {
+  "id": "reproduction-v4-26",
+  "unit": "reproduction",
+  "topic": "Réplication",
+  "q": "Si les deux brins d’ADN ne se séparent pas, quelle étape est directement empêchée ?",
+  "translation": "If the two DNA strands do not separate, which step is directly prevented?",
+  "options": [
+   "L’association de nucléotides aux bases exposées",
+   "La formation d’un zygote par fécondation",
+   "La production de spores",
+   "La compétition entre espèces"
+  ],
+  "answer": "L’association de nucléotides aux bases exposées",
+  "en": "Replication requires access to the bases of each template strand.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-v4-27",
+  "unit": "reproduction",
+  "topic": "Cycle cellulaire",
+  "q": "Une cellule a grandi et doit maintenant copier son ADN. Quelle étape commence ?",
+  "translation": "A cell has grown and must now copy its DNA. Which stage begins?",
+  "options": [
+   "S",
+   "G2",
+   "M",
+   "G0"
+  ],
+  "answer": "S",
+  "en": "DNA synthesis occurs in S phase.",
+  "duel_enabled": true,
+  "aliases": [
+   "phase S"
+  ]
+ },
+ {
+  "id": "reproduction-v4-28",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Sur ce dessin, les chromosomes sont alignés au centre. Quelle phase est représentée ?",
+  "translation": "In this drawing, chromosomes are lined up in the center. Which phase is shown?",
+  "options": [
+   "Métaphase",
+   "Prophase",
+   "Anaphase",
+   "Télophase"
+  ],
+  "answer": "Métaphase",
+  "en": "Chromosomes line up at the cell equator during metaphase.",
+  "duel_enabled": true,
+  "aliases": [],
+  "visual": "meta"
+ },
+ {
+  "id": "reproduction-v4-29",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Sur ce dessin, les chromatides se déplacent vers deux pôles opposés. Quelle phase ?",
+  "translation": "In this drawing, chromatids move toward opposite poles. Which phase?",
+  "options": [
+   "Anaphase",
+   "Métaphase",
+   "Prophase",
+   "Interphase"
+  ],
+  "answer": "Anaphase",
+  "en": "Sister chromatids separate during anaphase.",
+  "duel_enabled": true,
+  "aliases": [],
+  "visual": "ana"
+ },
+ {
+  "id": "reproduction-v4-30",
+  "unit": "reproduction",
+  "topic": "Mitose",
+  "q": "Après la formation de deux noyaux, quel processus sépare le cytoplasme ?",
+  "translation": "After two nuclei form, what process divides the cytoplasm?",
+  "options": [
+   "Cytokinèse",
+   "Réplication",
+   "Fécondation",
+   "Conjugaison"
+  ],
+  "answer": "Cytokinèse",
+  "en": "Cytokinesis completes division of the cell.",
+  "duel_enabled": true,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-v4-31",
+  "unit": "reproduction",
+  "topic": "Reproduction asexuée",
+  "q": "Un organisme est isolé mais produit un descendant presque identique. Quel mode est le plus probable ?",
+  "translation": "An organism is isolated but produces a nearly identical descendant. Which mode is most likely?",
+  "options": [
+   "Reproduction asexuée",
+   "Reproduction sexuée",
+   "Fécondation externe",
+   "Méiose"
+  ],
+  "answer": "Reproduction asexuée",
+  "en": "Asexual reproduction usually needs one parent.",
+  "duel_enabled": true,
+  "aliases": [
+   "asexuée"
+  ]
+ },
+ {
+  "id": "reproduction-v4-32",
+  "unit": "reproduction",
+  "topic": "Reproduction sexuée",
+  "q": "Pourquoi la reproduction sexuée favorise-t-elle la diversité génétique ?",
+  "translation": "Why does sexual reproduction promote genetic diversity?",
+  "options": [
+   "Elle combine du matériel génétique de gamètes",
+   "Elle copie toujours un seul parent exactement",
+   "Elle élimine tous les gènes",
+   "Elle empêche toute variation"
+  ],
+  "answer": "Elle combine du matériel génétique de gamètes",
+  "en": "The offspring receives a combination of genetic information.",
+  "duel_enabled": false,
+  "aliases": []
+ },
+ {
+  "id": "reproduction-v4-33",
+  "unit": "reproduction",
+  "topic": "Méiose",
+  "q": "Une cellule humaine diploïde donne des cellules haploïdes. Combien de chromosomes dans chaque produit normal ?",
+  "translation": "A diploid human cell gives haploid cells. How many chromosomes are in each normal product?",
+  "options": [
+   "23",
+   "46",
+   "92",
+   "12"
+  ],
+  "answer": "23",
+  "en": "Meiosis halves chromosome number.",
+  "duel_enabled": true,
+  "aliases": [
+   "23 chromosomes"
+  ]
+ },
+ {
+  "id": "reproduction-v4-34",
+  "unit": "reproduction",
+  "topic": "Hérédité",
+  "q": "Dans le modèle simple B/b de la fiche, quel génotype est nécessaire pour exprimer le caractère récessif ?",
+  "translation": "In the worksheet’s simple B/b model, which genotype is needed to express the recessive trait?",
+  "options": [
+   "bb",
+   "BB",
+   "Bb",
+   "B"
+  ],
+  "answer": "bb",
+  "en": "Two recessive alleles are required in this simple model.",
+  "duel_enabled": false,
+  "aliases": []
+ }
+]
