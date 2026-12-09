@@ -257,7 +257,7 @@ begin
    'points',balance,'mastered',mastered,
    'owned',coalesce((select jsonb_agg(cosmetic_id order by unlocked_at) from public.hub_cosmetic_inventory where uid=me),'[]'::jsonb),
    'equipped',(select jsonb_build_object('avatar',avatar_id,'banner',banner_id,'nameplate',nameplate_id,'frame',frame_id) from public.hub_cosmetic_equipped where uid=me),
-   'shop_items',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'description',description,'item_type',item_type,
+   'shop_items',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'description',description,'item_type',i.item_type,
     'cost',cost,'image_url',image_url,'active',active) order by created_at,name) from public.hub_shop_items where active),'[]'::jsonb),
    'challenges',jsonb_build_array(
     jsonb_build_object('id','master-5','title','Warm-up','description','Master 5 different questions.','progress',least(mastered,5),'goal',5,'reward',25,'claimed',exists(select 1 from public.hub_challenge_claims where uid=me and challenge_id='master-5')),
