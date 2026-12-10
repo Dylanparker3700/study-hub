@@ -323,15 +323,15 @@ shell=function(content){
   user.style.backgroundImage=src?'linear-gradient(90deg,#171821bb,#17182155),url("'+src+'")':id==='banner-aurora'?'linear-gradient(110deg,#1b4b55,#5762a6,#b77eae)':id==='banner-inferno'?'linear-gradient(110deg,#4a1c25,#bb4d35,#e9a45c)':id==='banner-nebula'?'linear-gradient(110deg,#191a43,#5b3f91,#a25c94)':'';
  }
 }
-async function leaderboardPage(){
+leaderboardPage = async function(){
  if(!profile)return heading('Leaderboard','Sign in to see rankings.')+empty('Guest scores are not saved.');
  let ls=leaderClass?await rpc('leaders',{class:leaderClass}):leaders;
  await socialLoadProfiles(ls);
  const card=(l)=>{const p=socialProfiles.get(l.id)||socialProfiles.get(l.username)||{id:l.id,username:l.username,points:l.points};return '<tr class="'+(l.username===profile.username?'mine':'')+'"><td>#'+esc(l.rank)+'</td><td>'+socialMiniCard(p,skillRank(l.points).name)+'</td><td>'+number(l.points)+'</td></tr>'};
  const podium=ls.slice(0,3).map((l,i)=>{const p=socialProfiles.get(l.id)||socialProfiles.get(l.username)||l;return '<button class="pod social-pod" data-action="view-profile:'+esc(p.id||p.username)+'"><span class="'+['gold','purple','pink'][i]+'">'+icon('trophy')+'</span><h2>#'+esc(l.rank)+'</h2>'+socialAvatarMarkup(p,false)+'<b>'+esc(l.username)+'</b><p>'+number(l.points)+' XP</p></button>'}).join('');
  return heading('Class leaderboard','All-time XP · Practice and consistency')+'<div class="stack"><div class="row"><label style="margin:0">Filter class<select id="leader-filter"><option value="">All my classes</option>'+classes.filter(c=>!c.archived).map(c=>'<option value="'+esc(c.id)+'" '+(leaderClass===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label><div><small>Your overall rank</small><h2>'+(rank()?'#'+rank():'—')+'</h2></div></div><div class="leaderpod">'+podium+'</div><div class="card table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>XP</th></tr></thead><tbody>'+ls.map(card).join('')+'</tbody></table></div><div class="notice">Only XP and profile details are shared. Individual quiz answers remain private.</div></div>';
-}
-async function battlePage(){
+};
+battlePage = async function(){
  if(!profile)return heading('1v1 Battle','Sign in to challenge a classmate.')+empty('Guest mode does not support multiplayer.');
  let us=units.filter(u=>Number(u.duel_count)>=3&&u.kind==='Test');
  if(!us.some(u=>u.id===battleUnit))battleUnit=us[0]?.id||'';
@@ -343,7 +343,7 @@ async function battlePage(){
  const opponentRows=op.map(o=>{const p=socialProfiles.get(o.id)||socialProfiles.get(o.username)||o;return '<div class="social-opponent">'+socialMiniCard(p,friendIds.has(o.id)?'Friend · '+skillRank(o.points||p.points||0).name:skillRank(o.points||p.points||0).name)+'<span class="social-challenge">'+btn('Challenge','challenge:'+o.id,'primary small','swords')+'</span></div>'}).join('');
  const friendsHeading=op.some(o=>friendIds.has(o.id))?'<h3>Friends first</h3>':'<h3>Choose a classmate</h3>';
  return heading('1v1 Battle','Same questions. Typed answers. Real-time scores.')+'<div class="stack"><div class="hero"><div class="watermark">'+icon('swords')+'</div><small>Challenge a classmate</small><h1>Put your knowledge to the test.</h1><p>Up to 10 rounds · 30 seconds per question · Accuracy first</p><p><b>Winner +20 XP · Loser −10 XP · Ties go to overtime</b></p><p>'+number(record.wins)+' wins · '+number(record.losses)+' losses · '+number(record.draws)+' no contests</p></div><div class="cols"><div class="card"><h2>New challenge</h2><label>Study set<select id="battle-unit">'+us.map(u=>'<option value="'+esc(u.id)+'" '+(u.id===battleUnit?'selected':'')+'>'+esc(u.title)+'</option>').join('')+'</select></label>'+(us.length?friendsHeading+opponentRows:empty('No study sets have enough typed-answer questions yet.'))+(us.length&&!op.length?empty('No other members in this class yet.'):'')+'</div><div class="card"><h2>Challenges</h2><div id="battle-inbox">'+inboxRows()+'</div><p class="muted">Invitations expire after 3 minutes. Keep this page open to see updates.</p></div></div><div class="notice">Type the answer in French. Capitalization, accents and accepted alternate answers are supported. Both players advance together when both have answered or the timer expires.</div></div>';
-}
+};
 const openMatchSocialBase=openMatch;
 openMatch=async function(id,action){matchID=id;match=await rpc(action||'match',{id:id});matchSocialProfile=match?.opponent?await socialCall('profile',{username:match.opponent}).catch(()=>null):null;if(matchSocialProfile?.id){socialProfiles.set(matchSocialProfile.id,matchSocialProfile);socialProfiles.set(matchSocialProfile.username,matchSocialProfile)}await go('match');if(battleEnded(match))await refresh().catch(()=>{})};
 const matchPageSocialBase=matchPage;
