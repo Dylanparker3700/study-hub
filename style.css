@@ -51,3 +51,5 @@
 .social-match-banner{justify-content:center;min-width:110px;min-height:82px;padding:10px;background-size:cover}
 .social-match-banner .avatar{width:58px;height:58px}
 @media(max-width:520px){.social-opponent{grid-template-columns:minmax(0,1fr)}.social-challenge{justify-self:end}.social-stats{gap:6px}.social-stats>div{padding:9px}}
+
+.social-match-profile{display:block;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}.social-match-profile .social-banner{justify-content:center}
