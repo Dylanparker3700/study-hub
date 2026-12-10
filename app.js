@@ -274,6 +274,7 @@ async function loadSocialState(sync){
   const own=await socialCall('profile',{username:profile.username});
   if(own?.id)socialProfiles.set(own.id,own);
   socialProfiles.set(profile.username,own);
+  updateHeader();
  }catch(e){console.warn('Social features unavailable:',e.message)}
 }
 const refreshSocialBase=refresh;
@@ -350,9 +351,13 @@ matchPage=function(){
  if(!match)return html;
  const opponent=matchSocialProfile;
  if(!opponent)return html;
- const marker=avatarMarkup(rankAvatarId(leaders.find(x=>x.username===match.opponent)?.points||0),leaders.find(x=>x.username===match.opponent)?.points||0,'large');
+ const opponentPts=leaders.find(x=>x.username===match.opponent)?.points||opponent.points||0;
+ const marker=avatarMarkup(rankAvatarId(opponentPts),opponentPts,'large');
  const replacement=socialBannerMarkup(opponent,socialAvatarMarkup(opponent,true),'social-match-banner');
- return html.replace(marker,replacement);
+ let result=html.replace(marker,replacement);
+ const own=socialSelfProfile(),ownMarker=avatarMarkup(profileAvatarId(),profile?.points||0,'large');
+ result=result.replace(ownMarker,socialBannerMarkup(own,socialAvatarMarkup(own,true),'social-match-banner'));
+ return result;
 };
 const startPollingSocialBase=startPolling;
 startPolling=function(){
