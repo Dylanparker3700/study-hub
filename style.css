@@ -17,3 +17,37 @@
 @media(max-width:520px){.pass-reward{grid-template-columns:42px minmax(0,1fr)}.pass-reward>div:last-child{grid-column:2}.pass-tier-number{width:36px;height:36px}}
 
 .avatar-frame-overlay{position:absolute;inset:-5%;width:110%;height:110%;object-fit:contain;border-radius:0!important;z-index:4;pointer-events:none}.nameplate-art{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:110px;min-height:28px;padding:4px 14px;isolation:isolate}.nameplate-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}.nameplate-art b{position:relative;z-index:1;color:var(--text);text-shadow:0 1px 3px #0008}.profile-banner-custom{position:relative;isolation:isolate;overflow:hidden}.profile-banner-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.9}.cosmetic-profile.profile-banner-custom>div{position:relative;z-index:1}
+
+
+/* Social profiles, cosmetics and friend UI */
+.profilebtn-social{position:relative;overflow:hidden;background-size:cover;background-position:center;border:1px solid var(--line);text-shadow:0 1px 4px #0009}
+.profilebtn-social>*{position:relative;z-index:1}
+.social-banner{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border-radius:12px;background:linear-gradient(110deg,var(--panel2),var(--panel));background-size:cover;background-position:center;border:1px solid var(--line)}
+.social-banner.banner-aurora{background-image:linear-gradient(110deg,#1b4b55,#5762a6,#b77eae)}
+.social-banner.banner-inferno{background-image:linear-gradient(110deg,#4a1c25,#bb4d35,#e9a45c)}
+.social-banner.banner-nebula{background-image:linear-gradient(110deg,#191a43,#5b3f91,#a25c94)}
+.social-banner .avatar{flex:0 0 auto}
+.social-person{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;color:inherit}
+.social-person .social-banner{min-height:54px}
+.social-person-copy{display:grid;min-width:0;text-align:left}
+.social-person-copy b,.social-person-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.social-person-copy small{font-size:11px;color:var(--muted)}
+.social-pod{cursor:pointer;color:inherit}
+.social-pod .avatar{margin:5px auto}
+.social-opponent{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.social-challenge{white-space:nowrap}
+.social-profile-banner{min-height:116px;padding:18px}
+.social-profile-head{display:flex;align-items:center;gap:14px;min-height:78px}
+.social-profile-head .avatar{width:70px;height:70px;font-size:25px}
+.social-profile-head>div{display:grid;gap:8px}
+.social-profile-name{font-size:20px}
+.social-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.social-stats>div{display:grid;gap:3px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.social-stats b{font-size:16px}
+.social-stats small{color:var(--muted);font-size:11px}
+.social-profile-actions{justify-content:flex-end}
+.social-notification{padding:9px 0;border-top:1px solid var(--line)}
+.social-notification .avatar{width:38px;height:38px}
+.social-match-banner{justify-content:center;min-width:110px;min-height:82px;padding:10px;background-size:cover}
+.social-match-banner .avatar{width:58px;height:58px}
+@media(max-width:520px){.social-opponent{grid-template-columns:minmax(0,1fr)}.social-challenge{justify-self:end}.social-stats{gap:6px}.social-stats>div{padding:9px}}
