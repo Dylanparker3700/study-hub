@@ -223,4 +223,164 @@ function renderTutorialModal(){const ss=[['Welcome to Study Hub!',`<p>Your curre
 async function maybeShowFirstLoginTutorial(){if(!profile)return;let seen=false;try{seen=!!(await http('/rest/v1/rpc/hub_tutorial',{operation:'get'},await token())).seen}catch{seen=getStore('studyhub-tutorial-'+auth?.user?.id)==='yes'}if(!seen){firstLoginWelcome=true;await go0('current');tutorialStep=0;renderTutorialModal()}}
 const act0=act;act=async function(a,b){let [k,...r]=a.split(':'),id=r.join(':');if(k==='toggle-sidebar'){sidebarCollapsed=!sidebarCollapsed;safeStore('studyhub-sidebar-collapsed',sidebarCollapsed?'yes':'no');shell($('#main')?.innerHTML||home());return}if(k==='tutorial-next'){tutorialStep=Math.min(3,tutorialStep+1);renderTutorialModal();return}if(k==='tutorial-back'){tutorialStep=Math.max(0,tutorialStep-1);renderTutorialModal();return}if(k==='tutorial-finish'){await http('/rest/v1/rpc/hub_tutorial',{operation:'complete'},await token()).catch(()=>safeStore('studyhub-tutorial-'+auth?.user?.id,'yes'));firstLoginWelcome=false;dialog.close();await go0('current');return}if(k==='custom-page'){activeCustomSlug=id;await go('custom-page');return}if(k==='battlepass'){await go('battlepass');return}if(k==='claim-battle-tier'){await http('/rest/v1/rpc/hub_battle_pass',{operation:'claim',p:{tier_id:id}},await token());await refresh();await go('battlepass');return}if(k==='edit-shop-item'){editShopItem(id);return}if(k==='delete-shop-item'){confirmBox('Remove item?','This hides it from the shop but current owners keep it.',async()=>{await http('/rest/v1/rpc/hub_admin_studio',{operation:'delete_item',p:{id}},await token());await adminReload('Item removed.')},true);return}if(k==='edit-battle-pass'){editBattlePass(id);return}if(k==='add-battle-tier'){editBattleTier(id);return}if(k==='edit-battle-tier'){let [passId,tierId]=id.split(':');editBattleTier(passId,tierId);return}if(k==='delete-battle-tier'){confirmBox('Delete tier?','Remove this reward tier?',async()=>{await http('/rest/v1/rpc/hub_admin_studio',{operation:'delete_tier',p:{id}},await token());await adminReload('Tier removed.')},true);return}if(k==='delete-battle-pass'){confirmBox('Delete pass?','Remove this pass and all its tiers?',async()=>{await http('/rest/v1/rpc/hub_admin_studio',{operation:'delete_pass',p:{id}},await token());await adminReload('Pass removed.')},true);return}if(k==='edit-site-page'){editSitePage(id);return}if(k==='delete-site-page'){confirmBox('Delete page?','Remove this custom page?',async()=>{await http('/rest/v1/rpc/hub_admin_studio',{operation:'delete_page',p:{id}},await token());await adminReload('Page removed.')},true);return}return act0(a,b)};
 
+
+// Social profiles, friends, cosmetics on shared surfaces and friend notifications.
+let socialFriends=[],friendRequests=[],matchSocialProfile=null,socialPollTimer=null;
+const socialProfiles=new Map(),socialSeenRequests=new Set();
+async function socialCall(operation,p){return http('/rest/v1/rpc/hub_social',{operation:operation,p:p||{}},await token())}
+function socialAsset(v){return typeof v==='string'&&(v.startsWith('https://')||v.startsWith('./avatars/'))?v:''}
+function socialSelfProfile(){
+ const e=cosmeticState?.equipped||{},items=cosmeticState?.shop_items||[];
+ const item=id=>items.find(x=>x.id===id);
+ return {id:profile?.id,username:profile?.username,points:profile?.points||0,avatar_id:e.avatar||'default',banner_id:e.banner||'default',frame_id:e.frame||'default',nameplate_id:e.nameplate||'default',
+ avatar_image:item(e.avatar)?.image_url||'',banner_image:item(e.banner)?.image_url||'',frame_image:item(e.frame)?.image_url||'',nameplate_image:item(e.nameplate)?.image_url||''};
+}
+function socialAvatarMarkup(p,large){
+ const id=p?.avatar_id||'default',pts=Number(p?.points)||0;
+ const src=socialAsset(p?.avatar_image)||(id!=='default'?'./avatars/'+esc(id)+'.png':'');
+ const frameId=p?.frame_id||'default',frameSrc=socialAsset(p?.frame_image);
+ const frameClass=['frame-ember','frame-prism'].includes(frameId)?frameId:'';
+ return '<span class="avatar avatar-art '+(large?'large ':'')+frameClass+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.remove()">':'<span class="avatar-fallback">'+icon(skillRank(pts).id==='unranked'?'user':'award')+'</span>')+(frameSrc?'<img class="avatar-frame-overlay" src="'+esc(frameSrc)+'" alt="">':'')+'</span>';
+}
+function socialBannerMarkup(p,content,extra){
+ const id=p?.banner_id||'default',src=socialAsset(p?.banner_image);
+ const cls='social-banner '+(id!=='default'?'banner-'+esc(id.replace('banner-','')):'')+' '+(extra||'');
+ const style=src?' style="background-image:linear-gradient(90deg,#15151c88,#15151c33),url(&quot;'+esc(src)+'&quot;)"':'';
+ return '<div class="'+cls+'"'+style+'>'+content+'</div>';
+}
+function socialMiniCard(p,sub,action){
+ const id=p?.id||p?.username||'',safeId=String(id);
+ return '<button type="button" class="social-person" data-action="view-profile:'+esc(safeId)+'">'+socialBannerMarkup(p,'<span class="social-avatar">'+socialAvatarMarkup(p,false)+'</span><span class="social-person-copy"><b>'+esc(p?.username||'Student')+'</b><small>'+esc(sub||skillRank(p?.points||0).name)+'</small></span>','')+'</button>';
+}
+async function socialLoadProfiles(rows){
+ const ids=(rows||[]).map(x=>x.id).filter(Boolean),usernames=(rows||[]).map(x=>x.username).filter(Boolean);
+ if(!ids.length&&!usernames.length)return [];
+ const data=await socialCall('profiles',{ids:ids,usernames:usernames});
+ (data||[]).forEach(p=>{socialProfiles.set(p.id,p);socialProfiles.set(p.username,p)});
+ return data||[];
+}
+function highestStreakFromHistory(){
+ const days=[...new Set((history||[]).map(x=>String(x.daily||'')).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)))].sort();
+ let best=0,run=0,last=null;
+ for(const d of days){const t=Date.parse(d+'T12:00:00Z');if(last!==null&&t-last===86400000)run++;else run=1;best=Math.max(best,run);last=t}
+ return best;
+}
+async function loadSocialState(sync){
+ if(!profile)return;
+ try{
+  if(sync!==false)await socialCall('sync_stats',{current_streak:streak(),highest_streak:highestStreakFromHistory(),average_score:avg(history)});
+  socialFriends=await socialCall('friends',{});
+  friendRequests=await socialCall('notifications',{});
+  const own=await socialCall('profile',{username:profile.username});
+  if(own?.id)socialProfiles.set(own.id,own);
+  socialProfiles.set(profile.username,own);
+ }catch(e){console.warn('Social features unavailable:',e.message)}
+}
+const refreshSocialBase=refresh;
+refresh=async function(){await refreshSocialBase();await loadSocialState(true)};
+function socialDate(v){if(!v)return 'Unknown';const d=new Date(v);return Number.isNaN(d.getTime())?'Unknown':d.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})}
+function showSocialProfile(p){
+ const status=p.friend_status||'none';
+ let action=status==='friends'?btn('Remove friend','remove-friend:'+p.id,'small danger'):status==='sent'?btn('Request sent','cancel-friend:'+p.id,'small'):status==='received'?btn('Accept request','accept-friend:'+p.id,'small primary'):status==='self'?'':btn('Add friend','add-friend:'+p.id,'small primary');
+ const nameplate=socialAsset(p.nameplate_image)?'<span class="nameplate-art"><img src="'+esc(p.nameplate_image)+'" alt=""><b>'+esc(p.username)+'</b></span>':'<b class="social-profile-name">'+esc(p.username)+'</b>';
+ const body=socialBannerMarkup(p,'<div class="social-profile-head">'+socialAvatarMarkup(p,true)+'<div>'+nameplate+rankLabel(p.points||0)+'</div></div>','social-profile-banner')+
+ '<div class="social-stats"><div><b>'+socialDate(p.joined_at)+'</b><small>Joined</small></div><div><b>'+Number(p.current_streak||0)+' days</b><small>Current streak</small></div><div><b>'+Number(p.highest_streak||0)+' days</b><small>Highest streak</small></div><div><b>'+(p.average_score==null?'—':Math.round(Number(p.average_score))+'%')+'</b><small>Average score</small></div></div>'+
+ '<div class="actions social-profile-actions">'+action+'</div>';
+ modal('<div class="social-profile-modal">'+body+'</div>');
+}
+async function openSocialProfile(id){
+ let p=socialProfiles.get(id);
+ if(!p){p=await socialCall('profile',id.includes('@')?{username:id}:{id:id})}
+ if(!p?.id)throw Error('Student profile could not be loaded.');
+ socialProfiles.set(p.id,p);socialProfiles.set(p.username,p);showSocialProfile(p);
+}
+function notificationModal(){
+ const fr=friendRequests||[],bi=(inbox||[]).filter(x=>x.status==='pending'&&x.incoming);
+ const fhtml=fr.map(r=>'<div class="row social-notification">'+socialAvatarMarkup(r,false)+'<b>'+esc(r.username)+'</b><span class="spacer"></span>'+btn('Accept','accept-friend:'+r.id,'small primary')+btn('Decline','decline-friend:'+r.id,'small')+'</div>').join('')||empty('No friend requests.');
+ const bhtml=bi.map(x=>'<div class="row social-notification"><div><b>'+esc(x.from)+'</b><small>'+esc(uName(x.unit))+' · 1v1 invitation</small></div><span class="spacer"></span>'+btn('Accept','accept:'+x.id,'small primary')+btn('Decline','decline:'+x.id,'small')+'</div>').join('')||empty('No new battle invitations.');
+ modal('<h2>Notifications</h2><h3>Friend requests</h3>'+fhtml+'<h3>1v1 invitations</h3>'+bhtml);
+}
+function notifyNewFriendRequests(){
+ const fresh=(friendRequests||[]).filter(x=>!socialSeenRequests.has(x.id));
+ (friendRequests||[]).forEach(x=>socialSeenRequests.add(x.id));
+ if(fresh.length&&!dialog.open){
+  const rows=fresh.map(r=>'<div class="row social-notification">'+socialAvatarMarkup(r,false)+'<b>'+esc(r.username)+'</b><span class="spacer"></span>'+btn('Accept','accept-friend:'+r.id,'small primary')+btn('Decline','decline-friend:'+r.id,'small')+'</div>').join('');
+  modal('<h2>New friend request</h2><p class="muted">Someone wants to be your friend on Study Hub.</p>'+rows);
+ }
+}
+const updateHeaderSocialBase=updateHeader;
+updateHeader=function(){updateHeaderSocialBase();const el=$('#inbox-count');if(el)el.textContent=(inbox.filter(x=>x.incoming&&x.status==='pending').length+(friendRequests||[]).length)||''};
+const shellSocialBase=shell;
+shell=function(content){
+ shellSocialBase(content);
+ const user=$('.profilebtn');
+ if(user&&profile){
+  const p=socialProfiles.get(profile.username)||socialSelfProfile();
+  user.dataset.action='profile-self';user.classList.add('profilebtn-social');
+  const id=p.banner_id||'default',src=socialAsset(p.banner_image);
+  user.style.backgroundImage=src?'linear-gradient(90deg,#171821bb,#17182155),url("'+src+'")':id==='banner-aurora'?'linear-gradient(110deg,#1b4b55,#5762a6,#b77eae)':id==='banner-inferno'?'linear-gradient(110deg,#4a1c25,#bb4d35,#e9a45c)':id==='banner-nebula'?'linear-gradient(110deg,#191a43,#5b3f91,#a25c94)':'';
+ }
+}
+async function leaderboardPage(){
+ if(!profile)return heading('Leaderboard','Sign in to see rankings.')+empty('Guest scores are not saved.');
+ let ls=leaderClass?await rpc('leaders',{class:leaderClass}):leaders;
+ await socialLoadProfiles(ls);
+ const card=(l)=>{const p=socialProfiles.get(l.id)||socialProfiles.get(l.username)||{id:l.id,username:l.username,points:l.points};return '<tr class="'+(l.username===profile.username?'mine':'')+'"><td>#'+esc(l.rank)+'</td><td>'+socialMiniCard(p,skillRank(l.points).name)+'</td><td>'+number(l.points)+'</td></tr>'};
+ const podium=ls.slice(0,3).map((l,i)=>{const p=socialProfiles.get(l.id)||socialProfiles.get(l.username)||l;return '<button class="pod social-pod" data-action="view-profile:'+esc(p.id||p.username)+'"><span class="'+['gold','purple','pink'][i]+'">'+icon('trophy')+'</span><h2>#'+esc(l.rank)+'</h2>'+socialAvatarMarkup(p,false)+'<b>'+esc(l.username)+'</b><p>'+number(l.points)+' XP</p></button>'}).join('');
+ return heading('Class leaderboard','All-time XP · Practice and consistency')+'<div class="stack"><div class="row"><label style="margin:0">Filter class<select id="leader-filter"><option value="">All my classes</option>'+classes.filter(c=>!c.archived).map(c=>'<option value="'+esc(c.id)+'" '+(leaderClass===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label><div><small>Your overall rank</small><h2>'+(rank()?'#'+rank():'—')+'</h2></div></div><div class="leaderpod">'+podium+'</div><div class="card table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>XP</th></tr></thead><tbody>'+ls.map(card).join('')+'</tbody></table></div><div class="notice">Only XP and profile details are shared. Individual quiz answers remain private.</div></div>';
+}
+async function battlePage(){
+ if(!profile)return heading('1v1 Battle','Sign in to challenge a classmate.')+empty('Guest mode does not support multiplayer.');
+ let us=units.filter(u=>Number(u.duel_count)>=3&&u.kind==='Test');
+ if(!us.some(u=>u.id===battleUnit))battleUnit=us[0]?.id||'';
+ let op=battleUnit?await rpc('opponents',{unit:battleUnit}):[];
+ let record=await studyTools('record');inbox=await rpc('inbox');await socialLoadProfiles(false);await socialLoadProfiles(op);
+ const friendIds=new Set((socialFriends||[]).map(f=>f.id));
+ op.sort((a,b)=>Number(friendIds.has(b.id))-Number(friendIds.has(a.id))||String(a.username).localeCompare(String(b.username)));
+ updateHeader();
+ const opponentRows=op.map(o=>{const p=socialProfiles.get(o.id)||socialProfiles.get(o.username)||o;return '<div class="social-opponent">'+socialMiniCard(p,friendIds.has(o.id)?'Friend · '+skillRank(o.points||p.points||0).name:skillRank(o.points||p.points||0).name)+'<span class="social-challenge">'+btn('Challenge','challenge:'+o.id,'primary small','swords')+'</span></div>'}).join('');
+ const friendsHeading=op.some(o=>friendIds.has(o.id))?'<h3>Friends first</h3>':'<h3>Choose a classmate</h3>';
+ return heading('1v1 Battle','Same questions. Typed answers. Real-time scores.')+'<div class="stack"><div class="hero"><div class="watermark">'+icon('swords')+'</div><small>Challenge a classmate</small><h1>Put your knowledge to the test.</h1><p>Up to 10 rounds · 30 seconds per question · Accuracy first</p><p><b>Winner +20 XP · Loser −10 XP · Ties go to overtime</b></p><p>'+number(record.wins)+' wins · '+number(record.losses)+' losses · '+number(record.draws)+' no contests</p></div><div class="cols"><div class="card"><h2>New challenge</h2><label>Study set<select id="battle-unit">'+us.map(u=>'<option value="'+esc(u.id)+'" '+(u.id===battleUnit?'selected':'')+'>'+esc(u.title)+'</option>').join('')+'</select></label>'+(us.length?friendsHeading+opponentRows:empty('No study sets have enough typed-answer questions yet.'))+(us.length&&!op.length?empty('No other members in this class yet.'):'')+'</div><div class="card"><h2>Challenges</h2><div id="battle-inbox">'+inboxRows()+'</div><p class="muted">Invitations expire after 3 minutes. Keep this page open to see updates.</p></div></div><div class="notice">Type the answer in French. Capitalization, accents and accepted alternate answers are supported. Both players advance together when both have answered or the timer expires.</div></div>';
+}
+const openMatchSocialBase=openMatch;
+openMatch=async function(id,action){matchID=id;match=await rpc(action||'match',{id:id});matchSocialProfile=match?.opponent?await socialCall('profile',{username:match.opponent}).catch(()=>null):null;if(matchSocialProfile?.id){socialProfiles.set(matchSocialProfile.id,matchSocialProfile);socialProfiles.set(matchSocialProfile.username,matchSocialProfile)}await go('match');if(battleEnded(match))await refresh().catch(()=>{})};
+const matchPageSocialBase=matchPage;
+matchPage=function(){
+ let html=matchPageSocialBase();
+ if(!match)return html;
+ const opponent=matchSocialProfile;
+ if(!opponent)return html;
+ const marker=avatarMarkup(rankAvatarId(leaders.find(x=>x.username===match.opponent)?.points||0),leaders.find(x=>x.username===match.opponent)?.points||0,'large');
+ const replacement=socialBannerMarkup(opponent,socialAvatarMarkup(opponent,true),'social-match-banner');
+ return html.replace(marker,replacement);
+};
+const startPollingSocialBase=startPolling;
+startPolling=function(){
+ startPollingSocialBase();
+ clearInterval(socialPollTimer);
+ socialPollTimer=setInterval(async()=>{
+  if(!profile||pollBusy)return;
+  try{
+   const old=(friendRequests||[]).map(x=>x.id).join(',');
+   await loadSocialState(false);
+   if(page==='battle'&&$('#battle-inbox'))$('#battle-inbox').innerHTML=inboxRows();
+   updateHeader();
+   if(old!==(friendRequests||[]).map(x=>x.id).join(','))notifyNewFriendRequests();
+  }catch(e){console.warn('Notification refresh failed:',e.message)}
+ },12000);
+};
+const socialActBase=act;
+act=async function(a,b){
+ const bits=a.split(':'),kind=bits[0],id=bits.slice(1).join(':');
+ if(kind==='profile-self'){await openSocialProfile(profile.username);return}
+ if(kind==='view-profile'){await openSocialProfile(id);return}
+ if(kind==='inbox'){notificationModal();return}
+ if(kind==='add-friend'){await socialCall('request',{id:id});await loadSocialState(false);showSocialProfile(await socialCall('profile',{id:id}));toast('Friend request sent.');return}
+ if(kind==='accept-friend'){await socialCall('accept',{id:id});await loadSocialState(false);if(dialog.open)dialog.close();toast('You are now friends.');return}
+ if(kind==='decline-friend'){await socialCall('decline',{id:id});await loadSocialState(false);if(dialog.open)dialog.close();toast('Friend request declined.');return}
+ if(kind==='cancel-friend'){await socialCall('cancel',{id:id});await loadSocialState(false);showSocialProfile(await socialCall('profile',{id:id}));return}
+ if(kind==='remove-friend'){confirmBox('Remove friend?','They will be removed from your friends list.',async()=>{await socialCall('remove',{id:id});await loadSocialState(false);if(dialog.open)dialog.close();toast('Friend removed.')},true);return}
+ return socialActBase(a,b);
+};
+
 boot();
