@@ -42,11 +42,11 @@ function calcKey(k){
  if(/^[0-9.+*/-]$/.test(k)){d.value+=k;d.focus()}
 }
 function changeLog(){
- openDialog('<div class="sh-release"><div class="row"><div><small class="muted">CURRENT BETA</small><h2>Study Hub 0.1.7</h2></div><span class="pill gold">BETA</span></div><article class="sh-release-item"><b>0.1.7 · December 11, 2026</b><ul><li>Built-in calculator with mouse and keyboard support.</li><li>Rank progress and XP-to-next-rank display.</li><li>Versioned release notes and bug reporting.</li><li>Administrator alert buttons and Telegram integration source.</li><li>Close button for student profile popups.</li></ul></article><article class="sh-release-item"><b>0.1.6 · December 11, 2026</b><ul><li>Math 9 Scale Factors practice with hints, worked steps, levels and streaks.</li><li>Practice statistics saved on the device.</li></ul></article><div class="notice"><b>Planned 1.0.0 release</b><p>September 1, 2027 (tentative). This target may move if beta testing finds issues.</p></div></div>');
+ openDialog('<div class="sh-release"><div class="row"><div><small class="muted">CURRENT BETA</small><h2>Study Hub 0.1.8</h2></div><span class="pill gold">BETA</span></div><article class="sh-release-item"><b>0.1.8 · December 11, 2026</b><ul><li>Built-in calculator with mouse and keyboard support.</li><li>Rank progress and XP-to-next-rank display.</li><li>Versioned release notes and bug reporting.</li><li>Administrator alert buttons and Telegram integration source.</li><li>Close button for student profile popups.</li></ul></article><article class="sh-release-item"><b>0.1.6 · December 11, 2026</b><ul><li>Math 9 Scale Factors practice with hints, worked steps, levels and streaks.</li><li>Practice statistics saved on the device.</li></ul></article><div class="notice"><b>Planned 1.0.0 release</b><p>September 1, 2027 (tentative). This target may move if beta testing finds issues.</p></div></div>');
 }
 async function sendAlert(kind,message,details=''){
  const access=token();if(!access)throw Error('Sign in before sending an administrator alert.');
- const res=await fetch(base+'/functions/v1/studyhub-alert',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({kind,message,details,page:location.hash||document.title,version:'0.1.7'})});
+ const res=await fetch(base+'/functions/v1/studyhub-alert',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({kind,message,details,page:location.hash||document.title,version:'0.1.8'})});
  const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.error||'Telegram alerts are not configured yet.');return data;
 }
 function reportIssue(){
