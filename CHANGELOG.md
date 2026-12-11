@@ -1,5 +1,9 @@
 # Study Hub changelog
 
+## 0.1.8 beta — December 11, 2026
+- Added optional True/False questions to Math and Science practice quizzes.
+- Updated 1v1 battles to use multiple choice when question choices are available, with typed-answer fallback.
+
 ## 0.1.7 beta — December 11, 2026
 - Built-in calculator with mouse, number row and number-pad support.
 - Rank progress and XP-to-next-rank information.
