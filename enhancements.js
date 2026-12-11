@@ -58,6 +58,17 @@ function addAlertButton(el,details){
  if(!el||el.querySelector('[data-sh-alert]'))return;
  const b=document.createElement('button');b.type='button';b.className='sh-alert-button';b.dataset.shAlert='';b.textContent='Alert administrator';b.addEventListener('click',async()=>{b.disabled=true;try{await sendAlert('error','Study Hub error message',details||el.textContent);b.textContent='Sent';}catch(e){b.disabled=false;b.textContent='Setup needed';alertToast(e.message,true)}});el.append(' ',b);
 }
+function applySiteControls(detail){
+ const main=$('#main'),controls=detail?.siteControls||{},features=controls.features||{};
+ const rules=[['current','current'],['past','past'],['leaders','leaders'],['battle','battle'],['flash','choose-flash'],['rewards','rewards'],['progress','progress'],['battlepass','battlepass']];
+ rules.forEach(([key,action])=>{if(features[key]===false)document.querySelectorAll('[data-action="'+action+'"]').forEach(x=>x.hidden=true)});
+ if(features.classes===false)document.querySelectorAll('[data-action^="class:"]').forEach(x=>x.hidden=true);
+ if(features.custom_pages===false)document.querySelectorAll('[data-action^="custom-page:"]').forEach(x=>x.hidden=true);
+ const a=controls.announcement;
+ if(main&&a?.id&&a.message&&!localStorage.getItem('studyhub-announcement-dismissed-'+a.id)&&!main.querySelector('.sh-announcement')){
+  const box=document.createElement('section');box.className='sh-announcement';const copy=document.createElement('div');copy.className='sh-announcement-copy';const title=document.createElement('b');title.textContent=a.title||'Study Hub update';const message=document.createElement('p');message.textContent=a.message;copy.append(title,message);const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss announcement');close.addEventListener('click',()=>{localStorage.setItem('studyhub-announcement-dismissed-'+a.id,'yes');box.remove()});box.append(copy,close);main.prepend(box);
+ }
+}
 function rankCard(detail){
  const p=detail&&detail.profile,main=$('#main');if(!p||!main||!['current','progress','rewards'].includes(detail.page)||main.querySelector('.sh-rank-progress'))return;
  const xp=Math.max(0,Number(p.points)||0),r=[...tiers].reverse().find(x=>xp>=x.min)||tiers[0],next=tiers.find(x=>x.min>xp),pct=next?Math.min(100,Math.max(0,(xp-r.min)/(next.min-r.min)*100)):100;
@@ -75,7 +86,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Backspace'){e.preventDefault();calcKey('back')}
  else if(e.key==='Escape')calcKey('close');
 });
-window.addEventListener('studyhub:render',e=>{addTools();rankCard(e.detail)});
+window.addEventListener('studyhub:render',e=>{addTools();rankCard(e.detail);applySiteControls(e.detail)});
 window.addEventListener('studyhub:question-report',e=>{const d=e.detail||{};sendAlert('question_report','Question reported: '+d.qid,d.reason||'').catch(err=>console.warn(err.message))});
 const observer=new MutationObserver(()=>{
  const t=$('#toast');if(t&&t.classList.contains('error')&&t.classList.contains('visible'))addAlertButton(t,t.textContent);
