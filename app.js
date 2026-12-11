@@ -237,10 +237,12 @@ function socialSelfProfile(){
 }
 function socialAvatarMarkup(p,large){
  const id=p?.avatar_id||'default',pts=Number(p?.points)||0;
+ const item=PFP_CATALOG.find(x=>x.id===id)||(cosmeticState?.shop_items||[]).find(x=>x.id===id);
+ const fallbackIcon=item?.icon||(skillRank(pts).id==='unranked'?'user':'award');
  const src=socialAsset(p?.avatar_image)||(id!=='default'?'./avatars/'+esc(id)+'.png':'');
  const frameId=p?.frame_id||'default',frameSrc=socialAsset(p?.frame_image);
  const frameClass=['frame-ember','frame-prism'].includes(frameId)?frameId:'';
- return '<span class="avatar avatar-art '+(large?'large ':'')+frameClass+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.remove()">':'<span class="avatar-fallback">'+icon(skillRank(pts).id==='unranked'?'user':'award')+'</span>')+(frameSrc?'<img class="avatar-frame-overlay" src="'+esc(frameSrc)+'" alt="">':'')+'</span>';
+ return '<span class="avatar avatar-art '+(large?'large ':'')+frameClass+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.remove()">':'')+'<span class="avatar-fallback">'+icon(fallbackIcon)+'</span>'+(frameSrc?'<img class="avatar-frame-overlay" src="'+esc(frameSrc)+'" alt="">':'')+'</span>';
 }
 function socialBannerMarkup(p,content,extra){
  const id=p?.banner_id||'default',src=socialAsset(p?.banner_image);
