@@ -1,5 +1,10 @@
 # Study Hub changelog
 
+## 0.1.9 beta — December 11, 2026
+- Added administrator controls to hide unfinished student-facing sections without deleting them.
+- Added an announcement editor; hiding a section can automatically create an unavailable notice.
+- Added dismissible student announcements with an × close button.
+
 ## 0.1.8 beta — December 11, 2026
 - Added optional True/False questions to Math and Science practice quizzes.
 - Updated 1v1 battles to use multiple choice when question choices are available, with typed-answer fallback.
