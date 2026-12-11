@@ -108,3 +108,5 @@
 .battle-choice-list{display:grid;gap:9px;margin:12px 0}.battle-choice-list .option{text-align:left;width:100%}.battle-choice-list .option.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel))}
 
 .sh-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:12px 0 22px}.sh-announcement{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2)}.sh-announcement-copy{flex:1;min-width:0}.sh-announcement-copy b{display:block;margin-bottom:3px}.sh-announcement-copy p{margin:0;color:var(--muted)}.sh-announcement button{border:0;background:transparent;color:var(--text);font-size:23px;cursor:pointer;line-height:1}@media(max-width:520px){.sh-feature-grid{grid-template-columns:1fr}}
+
+.sh-question-preview .quiz-options{display:grid;gap:8px;margin:12px 0}.sh-question-preview .option{display:flex;align-items:center;gap:9px;cursor:pointer}.sh-question-preview .option input{width:auto}
