@@ -53,3 +53,27 @@
 @media(max-width:520px){.social-opponent{grid-template-columns:minmax(0,1fr)}.social-challenge{justify-self:end}.social-stats{gap:6px}.social-stats>div{padding:9px}}
 
 .social-match-profile{display:block;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}.social-match-profile .social-banner{justify-content:center}
+
+/* IXL-inspired Math 9 scale factors practice */
+.sf-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0;border-color:var(--purple)}
+.sf-entry small,.sf-heading small,.sf-practice-top small{display:block;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.08em}
+.sf-entry h2{margin:4px 0}.sf-entry p{margin:3px 0;color:var(--muted)}
+.sf-wrap{max-width:850px;margin:0 auto;display:grid;gap:16px}
+.sf-heading,.sf-practice-top,.sf-progress,.sf-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.sf-heading h1,.sf-practice-top h1{margin:5px 0}.sf-heading p{color:var(--muted)}
+.sf-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sf-skill{display:grid;text-align:left;gap:8px;padding:18px;min-height:130px;background:var(--panel2)}
+.sf-skill b{font-size:17px}.sf-skill small{color:var(--muted);font-weight:400}.sf-skill span{color:var(--purple);font-weight:700}
+.sf-practice-top{display:flex;align-items:center;gap:20px}.sf-practice-top>div:first-child{flex:1}.sf-score{text-align:center;min-width:65px}.sf-score b{display:block;font-size:24px}.sf-score small{color:var(--muted)}
+.sf-level{display:inline-block;padding:3px 9px;border-radius:20px;background:var(--panel2);font-size:12px}
+.sf-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}
+.sf-card h2{font-size:clamp(19px,3vw,25px);line-height:1.45;margin:22px 0}
+.sf-qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.sf-visual{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,50px);padding:18px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:18px 0 24px}
+.sf-visual>div{display:grid;gap:5px;text-align:center}.sf-visual small{color:var(--muted);font-size:11px}.sf-visual b{font-size:clamp(18px,4vw,26px)}.sf-visual>span{font-size:25px;color:var(--purple)}
+.sf-card label{display:flex;justify-content:space-between;align-items:center;font-weight:750}.sf-card label small{font-weight:400;color:var(--muted)}
+.sf-answer-row{display:flex;gap:10px;align-items:center;margin-top:8px}.sf-answer-row input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:19px}.sf-answer-row>span{color:var(--muted)}
+.sf-hint,.sf-steps{padding:12px 15px;margin-top:14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}.sf-hint p,.sf-steps p{margin:6px 0}
+.sf-feedback{padding:16px;margin-top:16px;border:1px solid var(--line);border-radius:12px}.sf-feedback.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--panel))}.sf-feedback.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--panel))}
+.sf-feedback h3{margin:0 0 5px}.sf-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.sf-bottom{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.sf-back{margin-top:10px}
+@media(max-width:560px){.sf-skills{grid-template-columns:1fr}.sf-entry{align-items:flex-start;flex-direction:column}.sf-practice-top{gap:10px;padding:14px}.sf-answer-row{flex-wrap:wrap}.sf-answer-row input{flex-basis:65%}.sf-answer-row button{flex:1}.sf-bottom{flex-direction:column}.sf-visual{gap:12px;padding:14px}}
