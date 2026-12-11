@@ -37,6 +37,7 @@
   function addCalculator(){
     const row=document.querySelector('#main .sf-answer-row');
     if(!row||document.querySelector('#main .sfx-calc-area'))return;
+    calculatorOpen=false;calcExpression='';
     const wrap=document.createElement('div');wrap.className='sfx-calc-area';
     const button=document.createElement('button');button.type='button';button.className='sfx-calc-toggle';button.textContent='Use calculator';button.dataset.sfx='toggle-calculator';
     row.insertAdjacentElement('afterend',wrap);
