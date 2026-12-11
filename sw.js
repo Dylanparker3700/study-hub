@@ -1,4 +1,4 @@
-const CACHE='studyhub-static-v12-20261211';
+const CACHE='studyhub-static-v13-20261211';
 const STATIC=['./','./index.html','./style.css','./app.js','./scale-factors.js','./enhancements.js','./scale-factors-extra.js','./bank.json','./config.js','./favicon.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png','./diagrams/ana.svg','./diagrams/chain.svg','./diagrams/chromosome.svg','./diagrams/meta.svg','./diagrams/pyramid.svg'];
 const urls=new Set(STATIC.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
