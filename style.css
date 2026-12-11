@@ -77,3 +77,30 @@
 .sf-feedback{padding:16px;margin-top:16px;border:1px solid var(--line);border-radius:12px}.sf-feedback.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--panel))}.sf-feedback.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,var(--panel))}
 .sf-feedback h3{margin:0 0 5px}.sf-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.sf-bottom{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.sf-back{margin-top:10px}
 @media(max-width:560px){.sf-skills{grid-template-columns:1fr}.sf-entry{align-items:flex-start;flex-direction:column}.sf-practice-top{gap:10px;padding:14px}.sf-answer-row{flex-wrap:wrap}.sf-answer-row input{flex-basis:65%}.sf-answer-row button{flex:1}.sf-bottom{flex-direction:column}.sf-visual{gap:12px;padding:14px}}
+
+
+/* Study Hub 0.1.7 beta tools */
+.sh-tools{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.sh-tools button,.sh-calc-grid button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 12px;box-shadow:0 5px 22px #0002;cursor:pointer;font-weight:650}
+.sh-tools button:first-child,.sh-calc-grid button[data-key="="]{background:var(--accent);color:white;border-color:transparent}
+.sh-calculator{position:fixed;right:14px;bottom:64px;z-index:80;width:min(310px,calc(100vw - 28px));padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 18px 55px #0005}
+.sh-calculator[hidden]{display:none}
+.sh-calc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh-calc-head button,.sh-profile-close{border:0;background:transparent;color:var(--text);font-size:25px;cursor:pointer}
+.sh-calc-display{width:100%;box-sizing:border-box;text-align:right;font-size:25px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);margin-bottom:10px}
+.sh-calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sh-calc-grid button{padding:12px 5px;font-size:16px}
+.sh-calculator>small{display:block;color:var(--muted);margin-top:9px}
+.sh-rank-progress{margin:14px 0;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.sh-rank-progress .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sh-rank-progress .row:first-child{margin-bottom:8px}
+.sh-rank-progress small{font-size:12px;color:var(--muted)}
+.sh-rank-progress b{font-size:14px}
+.sh-rank-progress button{border:0;background:transparent;color:var(--accent);cursor:pointer;font-weight:650}
+.sh-release-item{padding:12px 0;border-top:1px solid var(--line)}
+.sh-release-item ul{margin:8px 0;padding-left:20px}
+.sh-release-item li{margin:5px 0}
+.sh-alert-button{margin-left:8px;padding:5px 8px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font-size:12px;cursor:pointer}
+.sh-profile-close{position:absolute;top:8px;right:10px;width:34px;height:34px;border-radius:9px;background:var(--panel);z-index:3}
+.social-profile-modal{position:relative;padding-top:18px}
+@media(max-width:520px){.sh-tools{left:10px;right:10px;bottom:10px;justify-content:center}.sh-tools button{padding:8px 10px;font-size:12px}.sh-calculator{right:10px;bottom:58px}}
