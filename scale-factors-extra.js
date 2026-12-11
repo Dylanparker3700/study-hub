@@ -99,7 +99,7 @@
     else if(e.key==='Enter'||e.key==='='){e.preventDefault();const v=calculate();if(v!==null)calcExpression=fmt(v);refreshCalc();}
     else if(e.key==='Backspace'){e.preventDefault();calcExpression=calcExpression.slice(0,-1);refreshCalc();}
     else if(e.key==='Escape'){e.preventDefault();calcExpression='';refreshCalc();}
-  });
+  },true);
   const style=document.createElement('style');
   style.textContent='.sfx-diagram{margin:18px 0 24px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.sfx-graph{display:block;width:100%;height:auto;max-height:430px}.sfx-calc-area{margin-top:12px}.sfx-calc-toggle{min-height:36px}.sfx-calculator{max-width:340px;margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.sfx-calc-top,.sfx-calc-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.sfx-calc-top small{font-size:11px}.sfx-display{font-size:23px!important;text-align:right;font-variant-numeric:tabular-nums;background:var(--bg)!important;margin:0 0 10px!important}.sfx-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.sfx-keys button{min-height:44px;font-size:17px;padding:7px}.sfx-calc-bottom{margin:10px 0 0}.sfx-calc-bottom b{color:var(--green)}.sfx-hint{margin-top:12px}.sfx-hint-text{padding:10px;background:var(--panel2);border-radius:8px}.sfx-feedback{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:11px}.sfx-feedback.good{border-color:var(--green)}.sfx-feedback.bad{border-color:var(--red)}@media(max-width:560px){.sfx-calculator{max-width:100%}.sfx-graph{max-height:none}}';
   document.head.appendChild(style);
