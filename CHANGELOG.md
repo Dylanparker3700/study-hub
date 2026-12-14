@@ -4,6 +4,7 @@
 - Multiple-choice is now the default quiz format; optional True/False mixing is off by default.
 - Duplicate answer choices are removed before a quiz starts.
 - Questions with too few unique choices or a missing correct answer are flagged instead of silently shown incorrectly.
+- Corrected the lynx food-chain question so only one answer choice ends with the lynx.
 
 ## 0.1.10 beta — December 11, 2026
 - Reworded answer choices in 19 flagged practice questions so the correct answer is not automatically the longest.
