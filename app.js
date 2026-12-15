@@ -477,6 +477,7 @@ function teacherWorkspace(){
  html+='</tbody></table></div></section><section class="card"><h2>Quick actions</h2><p>Create a class, test or assignment. You can manage only classes assigned to you.</p><div class="actions"><button data-action="revamp-create-class" class="primary">Create class</button><button data-action="revamp-create-item">Create study item</button></div><p class="muted">Only the owner can grant or revoke teacher access.</p></section></div>';
  return html;
 }
+async function ownerRolesPage(){roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());return ownerWorkspace();}
 function ownerWorkspace(){
  const ts=roleDashboard.teacher_roles||[], cs=roleDashboard.classes||[], ss=roleDashboard.students||[];
  let html=heading('Owner dashboard','Platform overview and teacher permissions.',btn('Full admin tools','admin','ghost','settings'));
