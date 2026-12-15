@@ -1,0 +1,51 @@
+# Study Hub Revamp Plan
+
+## Safety rules
+
+- Preserve every existing account, profile, class, membership, question, attempt, XP balance, achievement, inventory item, friendship, and saved record.
+- Use additive, backwards-compatible database changes.
+- Do not reset the project or drop tables, columns, policies, functions, or storage objects as part of the revamp.
+- Keep production changes separate from code review. Test changes before deployment.
+- Never rely on frontend-only role checks for authorization.
+
+## Confirmed production baseline (2026-12-15)
+
+The connected Supabase project is healthy. The live database currently contains 22 profiles, 2 classes, 32 class memberships, 245 questions, 145 quiz attempts, more than 1,300 earned-question records, cosmetic inventory/equipped items, challenge claims, battle matches, and question reports. Counts are point-in-time snapshots and can change as students use the app.
+
+The application is a vanilla JavaScript SPA served through GitHub Pages. It has no conventional build pipeline. The existing navigation is client-side page state rather than URL-based routing. Authentication sessions are currently stored in sessionStorage, so they do not reliably survive a browser restart.
+
+## Security observations
+
+1. The main `public.hub(text,jsonb)` RPC is SECURITY DEFINER, pins an empty search_path, requires an authenticated profile, and checks class membership for student quiz, notes, and battle operations. Administrative actions are gated by the profile's admin flag.
+2. RLS is enabled on the inspected public tables. The current public read policy on `public.units` is `USING (true)`, which makes unit metadata readable without the class membership checks used by the RPC. Review and replace this only after confirming every current frontend and guest-mode dependency.
+3. The current data model has a boolean admin flag, not teacher-scoped roles. Teacher dashboards cannot be safely introduced by adding frontend conditionals alone.
+4. Some SECURITY DEFINER functions have execute privileges only for the database owner; the main hub RPC is granted to authenticated users. Review each callable function and its grants before changing any privileges.
+5. Supabase security advisories previously reported publicly executable SECURITY DEFINER functions and disabled leaked-password protection. Recheck the current advisories and verify intended function exposure before remediation.
+
+## Planned delivery sequence
+
+### Phase 1 — foundation
+- Persist sessions across browser restarts, migrating existing sessionStorage sessions without forcing existing users to sign in again.
+- Establish a testable branch and reviewable pull requests.
+
+### Phase 2 — authorization and data model
+- Define owner, teacher, and student capabilities.
+- Add teacher assignments and class-scoped authorization using additive schema changes.
+- Keep the existing admin flag as a compatibility bridge until the new owner role is verified.
+- Review RPC grants, RLS policies, profile registration, class-code handling, and public site settings.
+- Add regression checks for cross-class reads and unauthorized role escalation.
+
+### Phase 3 — navigation and dashboards
+- Add URL-based routes for the home, login, student, teacher, owner, and help areas.
+- Build role-appropriate dashboards while reusing the existing learning, quiz, flashcard, progress, leaderboard, and rewards systems.
+- Preserve the current page features until replacement screens are verified.
+
+### Phase 4 — quality and rollout
+- Improve responsive layouts, accessibility, empty/loading/error states, and navigation consistency.
+- Test on desktop, tablet, and mobile.
+- Verify account persistence, class boundaries, XP/history preservation, and existing student workflows.
+- Deploy only after review and smoke tests.
+
+## Current change
+
+The draft foundation PR changes only authentication persistence in `app.js`. It writes sessions to localStorage, migrates a legacy sessionStorage value at startup, and clears both copies on sign-out. No database changes or production data changes were made. Browser-level testing and deployment are still pending.
