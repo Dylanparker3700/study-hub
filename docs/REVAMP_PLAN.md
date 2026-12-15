@@ -61,3 +61,10 @@ The draft foundation PR changes only authentication persistence in `app.js`. It 
 ## Current security-advisor snapshot
 
 The latest Supabase security advisor still reports three anonymous-callable SECURITY DEFINER functions (`hub_site_controls`, `is_admin`, and `register_profile`), thirteen authenticated-callable SECURITY DEFINER functions, and leaked-password protection disabled. These are review items, not proof that each function is exploitable: the main RPC and several helper functions perform authorization checks internally. The private schema and several intentionally RPC-only tables have RLS enabled without direct policies; do not add broad policies merely to silence the linter. Before changing grants, inspect each function body, trigger dependencies, and frontend calls. No production database changes have been made.
+
+
+## Implementation progress (2026-12-16)
+
+The branch now includes the initial owner and teacher workspace UI, owner-only teacher grant/revoke and class assignment controls, teacher class creation, roster enrollment by username, test/assignment creation, and four-choice question authoring. The new SQL migration is additive and has not been applied to the connected production project. Existing student learning features remain in place. See `docs/REVAMP_IMPLEMENTATION.md` for exact scope and verification requirements.
+
+The current patch is a foundation, not the finished full revamp. Assignment submissions/grading, true/false and written quiz question types, complete teacher editing/deletion workflows, automated browser testing, and the production security remediation are still outstanding. Do not merge or deploy until the migration is tested in a non-production environment and the role-boundary regression checks pass.
