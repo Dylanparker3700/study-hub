@@ -471,7 +471,7 @@ function teacherWorkspace(){
  html+='<div class="hero"><small>TEACHING WORKSPACE</small><h1>Good to see you, '+esc(profile.username)+'.</h1><p>Manage your classes and keep learning on track.</p></div>';
  html+='<div class="stat-grid" style="margin:18px 0">'+stat('Classes',active.length,'book','blue')+stat('Students',total('students'),'users','purple')+stat('Tests',total('tests'),'clipboard','pink')+stat('Assignments',total('assignments'),'calendar','gold')+'</div>';
  html+='<div class="section-head" style="margin:22px 0 12px"><h2>Your classes</h2><button class="primary" data-action="revamp-create-class">'+icon('plus')+' Create class</button></div><div class="class-grid">';
- html+=active.map(c=>'<article class="card"><div class="row"><span class="iconbox">'+icon(c.icon||'book')+'</span><span class="pill">'+Number(c.students)+' students</span></div><h3 style="margin-top:14px">'+esc(c.name)+'</h3><p class="muted">'+Number(c.tests)+' tests · '+Number(c.assignments)+' assignments</p><div class="actions"><button class="small" data-action="revamp-create-item:'+esc(c.id)+'">Create test / assignment</button><button class="small" data-action="revamp-roster:'+esc(c.id)+'">View students</button></div></article>').join('')||'<div class="empty">No classes assigned yet.</div>';
+ html+=active.map(c=>'<article class="card"><div class="row"><span class="iconbox">'+icon(c.icon||'book')+'</span><span class="pill">'+Number(c.students)+' students</span></div><h3 style="margin-top:14px">'+esc(c.name)+'</h3><p class="muted">'+Number(c.tests)+' tests · '+Number(c.assignments)+' assignments</p><div class="actions"><button class="small" data-action="revamp-create-item:'+esc(c.id)+'">Create test / assignment</button><button class="small" data-action="revamp-roster:'+esc(c.id)+'">View students</button></div><div class="list-row" style="margin-top:12px"><b>Study items</b></div>'+((c.items||[]).map(u=>'<div class="row" style="margin-top:8px"><div class="grow"><b>'+esc(u.title)+'</b><small>'+esc(u.kind)+' · '+Number(u.questions)+' questions · Due '+esc(u.due||'not set')+'</small></div>'+(u.kind==='Test'?'<button class="small" data-action="revamp-add-question:'+esc(u.id)+'">Add question</button>':'')+'</div>').join('')||'<p class="muted">No study items yet.</p>')+'</article>').join('')||'<div class="empty">No classes assigned yet.</div>';
  html+='</div><div class="cols" style="margin-top:20px"><section class="card"><h2>Students</h2><div class="table-wrap"><table><thead><tr><th>Student</th><th>XP</th><th>Classes</th></tr></thead><tbody>';
  html+=students.map(p=>'<tr><td>'+esc(p.username)+'</td><td>'+number(p.points)+'</td><td>'+((p.classes||[]).map(esc).join(', '))+'</td></tr>').join('')||'<tr><td colspan="3">No students enrolled.</td></tr>';
  html+='</tbody></table></div></section><section class="card"><h2>Quick actions</h2><p>Create a class, test or assignment. You can manage only classes assigned to you.</p><div class="actions"><button data-action="revamp-create-class" class="primary">Create class</button><button data-action="revamp-create-item">Create study item</button></div><p class="muted">Only the owner can grant or revoke teacher access.</p></section></div>';
@@ -503,10 +503,11 @@ function revampCreateItem(classId){
 async function revampAct(a,id){
  if(a==='revamp-create-class')return revampCreateClass();
  if(a==='revamp-create-item')return revampCreateItem(id||null);
+ if(a==='revamp-add-question'){const unit=id;const cls=(roleDashboard.classes||[]).find(c=>(c.items||[]).some(x=>x.id===unit));if(!cls)return;modal('<h2>Add question</h2><form id="revamp-question-form"><input type="hidden" name="class_id" value="'+esc(cls.id)+'"><input type="hidden" name="unit" value="'+esc(unit)+'"><label>Topic<input name="topic" required></label><label>Question<input name="prompt" required></label><div class="form-grid"><label>Choice A<input name="a" required></label><label>Choice B<input name="b" required></label><label>Choice C<input name="c" required></label><label>Choice D<input name="d" required></label></div><label>Correct choice<select name="answer"><option>A</option><option>B</option><option>C</option><option>D</option></select></label><label>Explanation<textarea name="explanation" required></textarea></label><label>French translation (optional)<textarea name="translation"></textarea></label><button class="primary">Save question</button></form>');return;}
  if(a==='revamp-roster'){
   const c=(roleDashboard.classes||[]).find(x=>x.id===id);if(!c)return;
   const ss=(roleDashboard.students||[]).filter(p=>(p.classes||[]).includes(c.name));
-  modal('<h2>'+esc(c.name)+' · Students</h2><div class="table-wrap"><table><thead><tr><th>Student</th><th>XP</th></tr></thead><tbody>'+ss.map(p=>'<tr><td>'+esc(p.username)+'</td><td>'+number(p.points)+'</td></tr>').join('')+'</tbody></table></div>');
+  modal('<h2>'+esc(c.name)+' · Students</h2><form id="revamp-add-student"><input type="hidden" name="class_id" value="'+esc(c.id)+'"><label>Enroll a student by username<input name="username" required placeholder="Student username"></label><button class="primary">Add student</button></form><div class="table-wrap"><table><thead><tr><th>Student</th><th>XP</th></tr></thead><tbody>'+ss.map(p=>'<tr><td>'+esc(p.username)+'</td><td>'+number(p.points)+'</td></tr>').join('')+'</tbody></table></div>');
   return;
  }
  if(a==='revamp-revoke')return confirmBox('Revoke teacher access?','This removes teacher access and class assignments. The student account and learning history remain.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'revoke_teacher',p:{uid:id}},await token());await go('owner');},true);
@@ -514,12 +515,13 @@ async function revampAct(a,id){
 const priorAct=act;
 act=async function(a,b){const parts=a.split(':');if(parts[0].startsWith('revamp-'))return revampAct(parts[0],parts.slice(1).join(':'));return priorAct(a,b);};
 document.addEventListener('submit',async e=>{
- if(e.target.id!=='revamp-grant'&&e.target.id!=='revamp-assign')return;
+ if(!['revamp-grant','revamp-assign','revamp-add-student','revamp-question-form'].includes(e.target.id))return;
  e.preventDefault();const fd=new FormData(e.target);
  try{
-  if(e.target.id==='revamp-grant')await http('/rest/v1/rpc/hub_owner_roles',{operation:'grant_teacher',p:{uid:fd.get('uid')}},await token());
-  else await http('/rest/v1/rpc/hub_owner_roles',{operation:'assign_class',p:{uid:fd.get('uid'),class_id:fd.get('class_id')}},await token());
-  await go('owner');toast('Permissions updated.');
+  if(e.target.id==='revamp-grant'){await http('/rest/v1/rpc/hub_owner_roles',{operation:'grant_teacher',p:{uid:fd.get('uid')}},await token());await go('owner');toast('Teacher access granted.');}
+  else if(e.target.id==='revamp-assign'){await http('/rest/v1/rpc/hub_owner_roles',{operation:'assign_class',p:{uid:fd.get('uid'),class_id:fd.get('class_id')}},await token());await go('owner');toast('Class assigned.');}
+  else if(e.target.id==='revamp-add-student'){await http('/rest/v1/rpc/hub_teacher_manage',{operation:'add_student_by_username',p:{class_id:fd.get('class_id'),username:fd.get('username')}},await token());await go('teacher');toast('Student enrolled.');}
+  else {const options=[fd.get('a'),fd.get('b'),fd.get('c'),fd.get('d')];const key=fd.get('answer');await http('/rest/v1/rpc/hub_teacher_manage',{operation:'save_question',p:{class_id:fd.get('class_id'),unit:fd.get('unit'),topic:fd.get('topic'),prompt:fd.get('prompt'),options:options,answer:options[['A','B','C','D'].indexOf(key)],explanation:fd.get('explanation'),translation:fd.get('translation')}},await token());await go('teacher');toast('Question saved.');}
  }catch(err){toast(err.message,true);}
 });
 
