@@ -32,6 +32,8 @@ This document tracks the implementation on `autopilot/revamp-foundation`. It is 
 5. Teacher workspace with assigned classes, class creation, roster view, enrollment by username, test/assignment creation, and four-choice question authoring with optional translation and image URL.
 6. Additive SQL migration defining teacher roles, teacher-class assignments, owner role management, teacher management RPCs, and class-scoped access checks.
 7. Updated charcoal/blue/pink/purple visual tokens.
+8. Loaded role metadata during authenticated refresh so teacher navigation is available without forcing teachers out of the student dashboard.
+9. Kept teacher/owner routes synchronized with browser history and added owner controls to unassign an individual class without revoking the teacher's entire role.
 
 ## Migration behavior
 
@@ -47,6 +49,7 @@ The migration has **not** been applied to Supabase. Until it is applied, the new
 - OAuth providers (Google/Apple), password protection settings, and full account recovery polish are not part of this patch.
 - Production security cleanup (including the broad `units` read policy and function grants) remains a separate reviewed migration. Existing RPC-only private tables intentionally have no direct client policies.
 - Automated browser tests and desktop/tablet/mobile smoke tests remain required.
+- The role UI changes still need runtime verification against a non-production Supabase environment; the migration remains unapplied.
 
 ## Required verification before merge/deploy
 
