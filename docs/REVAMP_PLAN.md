@@ -49,3 +49,15 @@ The application is a vanilla JavaScript SPA served through GitHub Pages. It has 
 ## Current change
 
 The draft foundation PR changes only authentication persistence in `app.js`. It writes sessions to localStorage, migrates a legacy sessionStorage value at startup, and clears both copies on sign-out. No database changes or production data changes were made. Browser-level testing and deployment are still pending.
+
+
+## Progress update (2026-12-15)
+
+- Session persistence change is on this branch. It migrates the previous sessionStorage value to localStorage and clears both on sign-out. It has not yet been browser-tested.
+- GitHub Pages now has a `404.html` fallback and the document base URL is set to the site root so assets can load when a nested URL is opened directly.
+- Initial browser-history routing is in place for `/student`, `/admin`, `/login`, and `/help`. The `/teacher` path currently falls back to the student area because no teacher role or class assignment authorization exists yet. It is deliberately not presented as a working teacher dashboard.
+- The branch is 6 commits ahead of `main`, with no changes on top of the base branch. The draft PR remains unmerged.
+
+## Current security-advisor snapshot
+
+The latest Supabase security advisor still reports three anonymous-callable SECURITY DEFINER functions (`hub_site_controls`, `is_admin`, and `register_profile`), thirteen authenticated-callable SECURITY DEFINER functions, and leaked-password protection disabled. These are review items, not proof that each function is exploitable: the main RPC and several helper functions perform authorization checks internally. The private schema and several intentionally RPC-only tables have RLS enabled without direct policies; do not add broad policies merely to silence the linter. Before changing grants, inspect each function body, trigger dependencies, and frontend calls. No production database changes have been made.
