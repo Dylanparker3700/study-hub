@@ -163,6 +163,13 @@ begin
    if not exists(select 1 from public.profiles where id=(p->>'uid')::uuid and not admin) then raise exception 'Student account not found'; end if;
    insert into private.hub_members(class_id,uid) values(cls,(p->>'uid')::uuid) on conflict do nothing;
    return jsonb_build_object('ok',true);
+ elsif operation='add_student_by_username' then
+   cls:=nullif(p->>'class_id','')::uuid;
+   if not private.hub_access(me,cls) or not exists(select 1 from private.hub_teacher_classes where class_id=cls and teacher_id=me) then raise exception 'Assigned class required'; end if;
+   select id into target from public.profiles where lower(username)=lower(trim(p->>'username')) and not admin;
+   if target is null then raise exception 'Student username not found'; end if;
+   insert into private.hub_members(class_id,uid) values(cls,target) on conflict do nothing;
+   return jsonb_build_object('ok',true);
  elsif operation='remove_student' then
    cls:=nullif(p->>'class_id','')::uuid;
    if not private.hub_access(me,cls) or not exists(select 1 from private.hub_teacher_classes where class_id=cls and teacher_id=me) then raise exception 'Assigned class required'; end if;
