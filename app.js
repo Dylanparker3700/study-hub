@@ -119,7 +119,7 @@ function home(){
  const dateLabel=new Intl.DateTimeFormat('en-US',{timeZone:'America/Moncton',weekday:'long',month:'long',day:'numeric'}).format(new Date());
  return `<div class="sh-dashboard">
   <section class="sh-welcome">
-   <div class="sh-welcome-copy"><small>${esc(dateLabel)}</small><h1>${n?(firstLoginWelcome?'Welcome, ':'Welcome back, ')+esc(n)+'.':'Welcome to Study Hub.'}</h1><p>${up.length?`${up.length} upcoming ${up.length===1?'item':'items'} across your classes.`:'You are all caught up. Pick something to study.'}</p><div class="sh-welcome-actions">${btn('Start studying','choose-unit','primary','play')}${btn('View progress','progress','ghost','chart')}</div></div>
+   <div class="sh-welcome-copy"><small>${esc(dateLabel)}</small><h1>${n?(firstLoginWelcome?'Welcome, ':'Welcome back, ')+esc(n)+'.':'Welcome to Study Hub.'}</h1><p>${up.length?`${up.length} upcoming ${up.length===1?'item':'items'} across your classes.`:'You are all caught up. Pick something to study.'}</p><div class="sh-welcome-actions">${btn('Start studying','full','primary','play')}${btn('View progress','progress','ghost','chart')}</div></div>
    <div class="sh-welcome-mark">${icon('cap')}</div>
   </section>
   <section class="sh-metrics">${stat('Total XP',profile?number(profile.points):'—','zap','blue')}${stat('Daily streak',profile?streak()+' days':'—','flame','gold')}${stat('Your average',pct(avg(history)),'chart','pink')}${stat('Class average',pct(classAvg()),'users','purple')}</section>
