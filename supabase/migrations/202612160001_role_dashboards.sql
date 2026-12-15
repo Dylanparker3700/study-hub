@@ -57,7 +57,8 @@ begin
     'id',c.id,'name',c.name,'color',c.color,'icon',c.icon,'archived',c.archived,
     'students',(select count(*) from private.hub_members m where m.class_id=c.id),
     'tests',(select count(*) from public.units u where u.class_id=c.id and u.kind='Test' and not u.archived),
-    'assignments',(select count(*) from public.units u where u.class_id=c.id and u.kind='Assignment' and not u.archived)
+    'assignments',(select count(*) from public.units u where u.class_id=c.id and u.kind='Assignment' and not u.archived),
+    'items',coalesce((select jsonb_agg(jsonb_build_object('id',u.id,'title',u.title,'kind',u.kind,'due',u.due,'questions',(select count(*) from public.questions q where q.unit=u.id)) order by u.due nulls last,u.title) from public.units u where u.class_id=c.id and not u.archived),'[]'::jsonb)
   ) order by c.name) from private.hub_classes c
    where owner_mode or exists(select 1 from private.hub_teacher_classes tc where tc.class_id=c.id and tc.teacher_id=me)
    ),'[]'::jsonb),
