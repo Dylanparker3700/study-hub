@@ -449,6 +449,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-match-choi
 let roleDashboard = null;
 const originalGo = go;
 go = async function(p){
+ if(p==='current' && auth && profile && location.pathname==='/login'){try{roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());if(roleDashboard.role==='teacher')return go('teacher');if(roleDashboard.role==='owner')return go('owner');}catch{}}
  if(p!=='teacher' && p!=='owner'){ return originalGo(p); }
  page=p; clearInterval(clockTimer);
  try{
