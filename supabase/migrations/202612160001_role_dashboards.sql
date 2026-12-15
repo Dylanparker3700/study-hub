@@ -154,8 +154,8 @@ begin
    cls:=nullif(p->>'class_id','')::uuid; unit_id:=p->>'unit';
    if not private.hub_access(me,cls) or not exists(select 1 from private.hub_teacher_classes where class_id=cls and teacher_id=me) then raise exception 'Assigned class required'; end if;
    if not exists(select 1 from public.units where id=unit_id and class_id=cls) then raise exception 'Test not found'; end if;
-   if exists(select 1 from public.attempts a where a.unit=unit_id and exists(select 1 from jsonb_array_elements(a.details) d where d->>'id'=p->>'id')) then raise exception 'Question has saved results and cannot be deleted'; end if;
-   delete from public.earned where qid=p->>'id'; delete from public.questions where id=p->>'id' and unit=unit_id;
+   if exists(select 1 from public.attempts a where a.unit=unit_id and exists(select 1 from jsonb_array_elements(a.details) d where d->>'id'=p->>'id')) or exists(select 1 from public.earned where qid=p->>'id') then raise exception 'Question has saved results or mastery records and cannot be deleted'; end if;
+   delete from public.questions where id=p->>'id' and unit=unit_id;
    return jsonb_build_object('ok',true);
  elsif operation='assign_student' then
    cls:=nullif(p->>'class_id','')::uuid;
