@@ -9,7 +9,7 @@ update public.hub_shop_items set active=false, updated_at=now();
 
 create or replace function public.hub_cosmetics(operation text,p jsonb default '{}'::jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$
-declare me uuid:=auth.uid(); item_id text:=coalesce(p->>'id',''); item_type text; item_cost integer;
+declare me uuid:=auth.uid(); item_id text:=coalesce(p->>'id',''); v_item_type text; item_cost integer;
  balance integer; mastered integer; goal integer; reward_xp integer; inserted_count integer;
 begin
  if me is null then raise exception 'Please sign in.' using errcode='42501'; end if;
@@ -30,7 +30,7 @@ begin
    'points',balance,'mastered',mastered,
    'owned',coalesce((select jsonb_agg(cosmetic_id order by unlocked_at) from public.hub_cosmetic_inventory where uid=me),'[]'::jsonb),
    'equipped',(select jsonb_build_object('avatar',avatar_id,'banner',banner_id,'nameplate',nameplate_id,'frame',frame_id) from public.hub_cosmetic_equipped where uid=me),
-   'shop_items',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'description',description,'item_type',item_type,
+   'shop_items',coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name,'description',description,'item_type',i.item_type,
     'cost',cost,'image_url',image_url,'active',active) order by created_at,name) from public.hub_shop_items),'[]'::jsonb),
    'challenges',jsonb_build_array(
     jsonb_build_object('id','master-5','title','Warm-up','description','Master 5 different questions.','progress',least(mastered,5),'goal',5,'reward',25,'claimed',exists(select 1 from public.hub_challenge_claims where uid=me and challenge_id='master-5')),
@@ -40,7 +40,7 @@ begin
    )
   );
  elsif operation='buy' then
-  select i.item_type,i.cost into item_type,item_cost from public.hub_shop_items i where i.id=item_id and i.active=true;
+  select i.item_type,i.cost into v_item_type,item_cost from public.hub_shop_items i where i.id=item_id and i.active=true;
   if not found then raise exception 'That item is not available in the XP shop.'; end if;
   if exists(select 1 from public.hub_cosmetic_inventory where uid=me and cosmetic_id=item_id) then raise exception 'You already own this item.'; end if;
   if balance<item_cost then raise exception 'Not enough XP. You need % XP.',item_cost; end if;
@@ -48,20 +48,20 @@ begin
   insert into public.hub_cosmetic_inventory(uid,cosmetic_id,source) values(me,item_id,'shop');
   return public.hub_cosmetics('get','{}'::jsonb);
  elsif operation='equip' then
-  if item_id='default' then item_type:='avatar';
+  if item_id='default' then v_item_type:='avatar';
   else
-   select v.category into item_type from (values('pfp-ach-first','avatar'),('pfp-ach-25','avatar'),('pfp-ach-75','avatar'),
+   select v.category into v_item_type from (values('pfp-ach-first','avatar'),('pfp-ach-25','avatar'),('pfp-ach-75','avatar'),
     ('pfp-ach-150','avatar'),('pfp-rank-bronze','avatar'),('pfp-rank-silver','avatar'),('pfp-rank-gold','avatar'),
     ('pfp-rank-platinum','avatar'),('pfp-rank-diamond','avatar')) as v(id,category) where v.id=item_id;
-   if not found then select i.item_type into item_type from public.hub_shop_items i where i.id=item_id; end if;
-   if item_type is null then raise exception 'Unknown cosmetic.'; end if;
+   if not found then select i.item_type into v_item_type from public.hub_shop_items i where i.id=item_id; end if;
+   if v_item_type is null then raise exception 'Unknown cosmetic.'; end if;
    if not exists(select 1 from public.hub_cosmetic_inventory where uid=me and cosmetic_id=item_id) then raise exception 'You have not unlocked this cosmetic.'; end if;
   end if;
   insert into public.hub_cosmetic_equipped(uid) values(me) on conflict(uid) do nothing;
-  update public.hub_cosmetic_equipped set avatar_id=case when item_type='avatar' then item_id else avatar_id end,
-   banner_id=case when item_type='banner' then item_id else banner_id end,
-   nameplate_id=case when item_type='nameplate' then item_id else nameplate_id end,
-   frame_id=case when item_type='frame' then item_id else frame_id end,updated_at=now() where uid=me;
+  update public.hub_cosmetic_equipped set avatar_id=case when v_item_type='avatar' then item_id else avatar_id end,
+   banner_id=case when v_item_type='banner' then item_id else banner_id end,
+   nameplate_id=case when v_item_type='nameplate' then item_id else nameplate_id end,
+   frame_id=case when v_item_type='frame' then item_id else frame_id end,updated_at=now() where uid=me;
   return public.hub_cosmetics('get','{}'::jsonb);
  elsif operation='claim' then
   select count(*) into mastered from public.earned where uid=me;
