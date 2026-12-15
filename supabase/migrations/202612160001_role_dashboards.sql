@@ -68,8 +68,8 @@ begin
       from private.hub_members m join private.hub_classes c on c.id=m.class_id
       where m.uid=p.id and (owner_mode or exists(select 1 from private.hub_teacher_classes tc where tc.class_id=c.id and tc.teacher_id=me))
     )) order by p.username)
-    from public.profiles p where exists(select 1 from private.hub_members m join private.hub_classes c on c.id=m.class_id
-       where m.uid=p.id and (owner_mode or exists(select 1 from private.hub_teacher_classes tc where tc.class_id=c.id and tc.teacher_id=me)))
+    from public.profiles p where owner_mode or exists(select 1 from private.hub_members m join private.hub_classes c on c.id=m.class_id
+       where m.uid=p.id and exists(select 1 from private.hub_teacher_classes tc where tc.class_id=c.id and tc.teacher_id=me))
   ),'[]'::jsonb) else '[]'::jsonb end,
   'teacher_roles',case when owner_mode then coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'username',p.username,'granted_at',tr.granted_at,'classes',(
     select coalesce(jsonb_agg(c.name order by c.name),'[]'::jsonb) from private.hub_teacher_classes tc join private.hub_classes c on c.id=tc.class_id where tc.teacher_id=p.id
