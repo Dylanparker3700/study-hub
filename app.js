@@ -444,4 +444,83 @@ shell=function(content){shRenderShell(content);window.dispatchEvent(new CustomEv
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-match-choice]');if(!b)return;const form=b.closest('#battle-answer');if(!form)return;const hidden=form.querySelector('#battle-choice-value');if(hidden)hidden.value=b.dataset.matchChoice;form.querySelectorAll('[data-match-choice]').forEach(x=>x.classList.toggle('selected',x===b));const submit=form.querySelector('#battle-submit');if(submit)submit.disabled=false});
 
+
+/* Revamp role workspaces: added alongside the existing student experience. */
+let roleDashboard = null;
+const originalGo = go;
+go = async function(p){
+ if(p!=='teacher' && p!=='owner'){ return originalGo(p); }
+ page=p; clearInterval(clockTimer);
+ try{
+  if(!auth || !profile) throw Error('Sign in to continue.');
+  roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());
+  if(p==='teacher' && !['teacher','owner'].includes(roleDashboard.role)){
+   shell(heading('Teacher access','Only the owner can grant teacher access.')+empty('Your student account and progress are unchanged.'));
+   return;
+  }
+  if(p==='owner' && !profile.admin) throw Error('Owner access required.');
+  shell(p==='teacher'?teacherWorkspace():ownerWorkspace());
+  window.scrollTo(0,0);
+ }catch(e){shell(heading('Unable to load workspace')+'<div class="notice error">'+esc(e.message)+'</div>');}
+};
+function teacherWorkspace(){
+ const cs=roleDashboard.classes||[], students=roleDashboard.students||[];
+ const active=cs.filter(c=>!c.archived);
+ const total=key=>active.reduce((n,c)=>n+Number(c[key]||0),0);
+ let html=heading('Teacher dashboard','Your classes, students and learning materials.',btn('Student view','current','ghost','home'));
+ html+='<div class="hero"><small>TEACHING WORKSPACE</small><h1>Good to see you, '+esc(profile.username)+'.</h1><p>Manage your classes and keep learning on track.</p></div>';
+ html+='<div class="stat-grid" style="margin:18px 0">'+stat('Classes',active.length,'book','blue')+stat('Students',total('students'),'users','purple')+stat('Tests',total('tests'),'clipboard','pink')+stat('Assignments',total('assignments'),'calendar','gold')+'</div>';
+ html+='<div class="section-head" style="margin:22px 0 12px"><h2>Your classes</h2><button class="primary" data-action="revamp-create-class">'+icon('plus')+' Create class</button></div><div class="class-grid">';
+ html+=active.map(c=>'<article class="card"><div class="row"><span class="iconbox">'+icon(c.icon||'book')+'</span><span class="pill">'+Number(c.students)+' students</span></div><h3 style="margin-top:14px">'+esc(c.name)+'</h3><p class="muted">'+Number(c.tests)+' tests · '+Number(c.assignments)+' assignments</p><div class="actions"><button class="small" data-action="revamp-create-item:'+esc(c.id)+'">Create test / assignment</button><button class="small" data-action="revamp-roster:'+esc(c.id)+'">View students</button></div></article>').join('')||'<div class="empty">No classes assigned yet.</div>';
+ html+='</div><div class="cols" style="margin-top:20px"><section class="card"><h2>Students</h2><div class="table-wrap"><table><thead><tr><th>Student</th><th>XP</th><th>Classes</th></tr></thead><tbody>';
+ html+=students.map(p=>'<tr><td>'+esc(p.username)+'</td><td>'+number(p.points)+'</td><td>'+((p.classes||[]).map(esc).join(', '))+'</td></tr>').join('')||'<tr><td colspan="3">No students enrolled.</td></tr>';
+ html+='</tbody></table></div></section><section class="card"><h2>Quick actions</h2><p>Create a class, test or assignment. You can manage only classes assigned to you.</p><div class="actions"><button data-action="revamp-create-class" class="primary">Create class</button><button data-action="revamp-create-item">Create study item</button></div><p class="muted">Only the owner can grant or revoke teacher access.</p></section></div>';
+ return html;
+}
+function ownerWorkspace(){
+ const ts=roleDashboard.teacher_roles||[], cs=roleDashboard.classes||[], ss=roleDashboard.students||[];
+ let html=heading('Owner dashboard','Platform overview and teacher permissions.',btn('Full admin tools','admin','ghost','settings'));
+ html+='<div class="hero"><small>PLATFORM OWNER</small><h1>Study Hub overview</h1><p>Manage teachers, classes and platform access.</p></div>';
+ html+='<div class="stat-grid" style="margin:18px 0">'+stat('Classes',cs.length,'book','blue')+stat('Students',ss.length,'users','purple')+stat('Teachers',ts.length,'cap','pink')+stat('Study sets',units.length,'clipboard','gold')+'</div>';
+ html+='<div class="cols"><section class="card"><h2>Promote a teacher</h2><form id="revamp-grant"><label>Student account<select name="uid" required><option value="">Choose a student</option>';
+ html+=ss.filter(p=>!p.admin&&!ts.some(t=>t.id===p.id)).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.username)+'</option>').join('');
+ html+='</select></label><button class="primary">Grant teacher access</button></form></section><section class="card"><h2>Assign a class</h2><form id="revamp-assign"><label>Teacher<select name="uid" required><option value="">Choose teacher</option>';
+ html+=ts.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.username)+'</option>').join('');
+ html+='</select></label><label>Class<select name="class_id" required><option value="">Choose class</option>'+cs.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')+'</select></label><button class="primary">Assign class</button></form></section></div>';
+ html+='<section class="card" style="margin-top:16px"><h2>Teachers ('+ts.length+')</h2><div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Classes</th><th>Access</th></tr></thead><tbody>';
+ html+=ts.map(t=>'<tr><td>'+esc(t.username)+'</td><td>'+((t.classes||[]).map(esc).join(', ')||'None assigned')+'</td><td><button class="danger small" data-action="revamp-revoke:'+esc(t.id)+'">Revoke access</button></td></tr>').join('')||'<tr><td colspan="3">No teachers yet.</td></tr>';
+ html+='</tbody></table></div></section><p class="muted">New accounts are students by default. Teacher changes do not erase student records or progress.</p>';
+ return html;
+}
+function revampCreateClass(){
+ modal('<h2>Create class</h2><form><label>Class name<input name="name" maxlength="60" required></label><div class="form-grid"><label>Color<input type="color" name="color" value="#6788f5"></label><label>Icon<select name="icon"><option>science</option><option>math</option><option>book</option><option>tech</option></select></label></div><button class="primary">Create class</button></form>',async f=>{await http('/rest/v1/rpc/hub_teacher_manage',{operation:'create_class',p:{name:f.get('name'),color:f.get('color'),icon:f.get('icon')}},await token());await refresh();await go('teacher');toast('Class created.');});
+}
+function revampCreateItem(classId){
+ const cs=(roleDashboard?.classes||[]).filter(c=>!c.archived);
+ const opts=cs.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===classId?'selected':'')+'>'+esc(c.name)+'</option>').join('');
+ modal('<h2>Create test or assignment</h2><form><label>Class<select name="class_id" required>'+opts+'</select></label><label>Title<input name="title" maxlength="160" required></label><div class="form-grid"><label>Type<select name="kind"><option>Test</option><option>Assignment</option></select></label><label>Due date<input type="date" name="due"></label></div><button class="primary">Create item</button></form>',async f=>{await http('/rest/v1/rpc/hub_teacher_manage',{operation:'save_unit',p:{class_id:f.get('class_id'),title:f.get('title'),kind:f.get('kind'),due:f.get('due')}},await token());await refresh();await go('teacher');toast('Study item created.');});
+}
+async function revampAct(a,id){
+ if(a==='revamp-create-class')return revampCreateClass();
+ if(a==='revamp-create-item')return revampCreateItem(id||null);
+ if(a==='revamp-roster'){
+  const c=(roleDashboard.classes||[]).find(x=>x.id===id);if(!c)return;
+  const ss=(roleDashboard.students||[]).filter(p=>(p.classes||[]).includes(c.name));
+  modal('<h2>'+esc(c.name)+' · Students</h2><div class="table-wrap"><table><thead><tr><th>Student</th><th>XP</th></tr></thead><tbody>'+ss.map(p=>'<tr><td>'+esc(p.username)+'</td><td>'+number(p.points)+'</td></tr>').join('')+'</tbody></table></div>');
+  return;
+ }
+ if(a==='revamp-revoke')return confirmBox('Revoke teacher access?','This removes teacher access and class assignments. The student account and learning history remain.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'revoke_teacher',p:{uid:id}},await token());await go('owner');},true);
+}
+const priorAct=act;
+act=async function(a,b){const parts=a.split(':');if(parts[0].startsWith('revamp-'))return revampAct(parts[0],parts.slice(1).join(':'));return priorAct(a,b);};
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='revamp-grant'&&e.target.id!=='revamp-assign')return;
+ e.preventDefault();const fd=new FormData(e.target);
+ try{
+  if(e.target.id==='revamp-grant')await http('/rest/v1/rpc/hub_owner_roles',{operation:'grant_teacher',p:{uid:fd.get('uid')}},await token());
+  else await http('/rest/v1/rpc/hub_owner_roles',{operation:'assign_class',p:{uid:fd.get('uid'),class_id:fd.get('class_id')}},await token());
+  await go('owner');toast('Permissions updated.');
+ }catch(err){toast(err.message,true);}
+});
+
 boot();
