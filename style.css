@@ -120,3 +120,27 @@
 .owner-section .stat-grid,.teacher-section .stat-grid{margin:18px 0}
 .teacher-table td,.teacher-table th{vertical-align:middle}
 @media(max-width:760px){.teacher-class-card{padding:14px}.owner-section,.teacher-section{gap:12px}}
+
+
+/* Student dashboard refresh */
+.sh-dashboard{display:grid;gap:22px}
+.sh-welcome{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(22px,4vw,36px);border:1px solid color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:22px;background:linear-gradient(115deg,#202b52 0%,#292b43 55%,#34283d 100%);min-height:190px}
+.sh-welcome-copy{position:relative;z-index:1;max-width:650px}
+.sh-welcome-copy>small,.sh-section-title small,.sh-resume-card>small{color:#b9c5ff;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.sh-welcome h1{font-size:clamp(27px,4vw,38px);line-height:1.12;margin:10px 0}
+.sh-welcome p{color:#e0e3f2;margin:0 0 18px}
+.sh-welcome-actions{display:flex;gap:9px;flex-wrap:wrap}
+.sh-welcome-mark{font-size:clamp(70px,11vw,120px);color:#c6ceff;opacity:.16;padding:18px}
+.sh-welcome-mark .ico{width:1em;height:1em}
+.sh-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sh-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:20px;align-items:start}
+.sh-main-column,.sh-side-column{display:grid;gap:18px;min-width:0}
+.sh-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sh-section-title h2{margin:3px 0 0;font-size:20px}
+.sh-section-title .ico{color:var(--muted)}
+.sh-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sh-resume-card{border-color:color-mix(in srgb,var(--pink) 35%,var(--line));background:linear-gradient(140deg,var(--panel),color-mix(in srgb,var(--panel),var(--pink) 9%))}
+.sh-resume-card h2{margin:10px 0 4px}
+.sh-progress-card .topic{margin:12px 0}
+@media(max-width:900px){.sh-dashboard-grid{grid-template-columns:1fr}.sh-side-column{grid-template-columns:repeat(2,minmax(0,1fr))}.sh-progress-card{grid-row:span 2}}
+@media(max-width:620px){.sh-welcome{min-height:0;padding:22px}.sh-welcome-mark{display:none}.sh-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sh-class-grid,.sh-side-column{grid-template-columns:1fr}.sh-progress-card{grid-row:auto}.sh-dashboard{gap:16px}}
