@@ -137,6 +137,26 @@ begin
    where public.units.class_id=cls;
    if not found then raise exception 'Study item not found in your assigned class'; end if;
    return jsonb_build_object('ok',true,'id',unit_id);
+ elsif operation='save_question' then
+   cls:=nullif(p->>'class_id','')::uuid;
+   unit_id:=p->>'unit';
+   if not private.hub_access(me,cls) or not exists(select 1 from private.hub_teacher_classes where class_id=cls and teacher_id=me) then raise exception 'Assigned class required'; end if;
+   if not exists(select 1 from public.units where id=unit_id and class_id=cls and kind='Test' and not archived) then raise exception 'Test not found in your assigned class'; end if;
+   if length(trim(coalesce(p->>'prompt','')))<1 or length(trim(coalesce(p->>'topic','')))<1 or length(trim(coalesce(p->>'explanation','')))<1 then raise exception 'Question, topic and explanation required'; end if;
+   if jsonb_typeof(p->'options') is distinct from 'array' or jsonb_array_length(p->'options')<>4 or (select count(distinct trim(v)) from jsonb_array_elements_text(p->'options') v where trim(v)<>'')<>4 or not (p->'options' ? (p->>'answer')) then raise exception 'Four distinct choices including the correct answer are required'; end if;
+   insert into public.questions(id,unit,topic,prompt,options,answer,explanation,translation,image_url,aliases,duel_enabled)
+   values(coalesce(nullif(p->>'id',''),gen_random_uuid()::text),unit_id,trim(p->>'topic'),trim(p->>'prompt'),p->'options',p->>'answer',trim(p->>'explanation'),nullif(p->>'translation',''),nullif(p->>'image_url',''),coalesce(p->'aliases','[]'),coalesce((p->>'duel_enabled')::boolean,false))
+   on conflict(id) do update set topic=excluded.topic,prompt=excluded.prompt,options=excluded.options,answer=excluded.answer,explanation=excluded.explanation,translation=excluded.translation,image_url=excluded.image_url,aliases=excluded.aliases,duel_enabled=excluded.duel_enabled
+   where public.questions.unit=unit_id;
+   if not found then raise exception 'Question not found in this test'; end if;
+   return jsonb_build_object('ok',true);
+ elsif operation='delete_question' then
+   cls:=nullif(p->>'class_id','')::uuid; unit_id:=p->>'unit';
+   if not private.hub_access(me,cls) or not exists(select 1 from private.hub_teacher_classes where class_id=cls and teacher_id=me) then raise exception 'Assigned class required'; end if;
+   if not exists(select 1 from public.units where id=unit_id and class_id=cls) then raise exception 'Test not found'; end if;
+   if exists(select 1 from public.attempts a where a.unit=unit_id and exists(select 1 from jsonb_array_elements(a.details) d where d->>'id'=p->>'id')) then raise exception 'Question has saved results and cannot be deleted'; end if;
+   delete from public.earned where qid=p->>'id'; delete from public.questions where id=p->>'id' and unit=unit_id;
+   return jsonb_build_object('ok',true);
  elsif operation='assign_student' then
    cls:=nullif(p->>'class_id','')::uuid;
    if not private.hub_access(me,cls) or not exists(select 1 from private.hub_teacher_classes where class_id=cls and teacher_id=me) then raise exception 'Assigned class required'; end if;
