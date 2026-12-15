@@ -113,7 +113,7 @@ grant execute on function public.hub_owner_roles(text,jsonb) to authenticated;
 create or replace function public.hub_teacher_manage(operation text, p jsonb default '{}'::jsonb)
 returns jsonb language plpgsql security definer set search_path=''
 as $$
-declare me uuid:=auth.uid(); cls uuid; unit_id text; class_name text; class_color text; class_icon text;
+declare me uuid:=auth.uid(); target uuid; cls uuid; unit_id text; class_name text; class_color text; class_icon text;
 begin
  if not private.hub_is_teacher(me) then raise exception 'Teacher access required'; end if;
  if operation='create_class' then
