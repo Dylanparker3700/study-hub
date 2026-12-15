@@ -241,7 +241,7 @@ async function boot(){try{let r=await fetch('/bank.json');if(!r.ok)throw Error('
 
 let pages=[],adminStudioData={items:[],passes:[],pages:[]},battlePassState=null,siteControls={features:{},announcement:null},activeCustomSlug='',tutorialStep=0,firstLoginWelcome=false,sidebarCollapsed=getStore('studyhub-sidebar-collapsed')==='yes';
 const clearState0=clearState;clearState=function(){clearState0();pages=[];adminStudioData={items:[],passes:[],pages:[]};battlePassState=null;activeCustomSlug='';firstLoginWelcome=false};
-const refresh0=refresh;refresh=async function(){await refresh0();try{pages=await http('/rest/v1/rpc/hub_site_pages',{},await token())||[]}catch{pages=[]}try{battlePassState=await http('/rest/v1/rpc/hub_battle_pass',{operation:'get',p:{}},await token())}catch{battlePassState=null}try{siteControls=await http('/rest/v1/rpc/hub_site_controls',{},await token())||{features:{},announcement:null}}catch{siteControls={features:{},announcement:null}}};
+const refresh0=refresh;refresh=async function(){await refresh0();try{pages=await http('/rest/v1/rpc/hub_site_pages',{},await token())||[]}catch{pages=[]}try{battlePassState=await http('/rest/v1/rpc/hub_battle_pass',{operation:'get',p:{}},await token())}catch{battlePassState=null}try{siteControls=await http('/rest/v1/rpc/hub_site_controls',{},await token())||{features:{},announcement:null}}catch{siteControls={features:{},announcement:null}}try{roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token())}catch{roleDashboard=null}};
 nav=function(t,a,ic,active=false){if(t==='Current')t='Student Dashboard';return `<button type="button" class="navbtn ${active?'active':''}" data-action="${esc(a)}" title="${esc(t)}" aria-label="${esc(t)}">${icon(ic)}<span class="nav-label">${esc(t)}</span></button>`};
 brand=function(){return `<div class="brand">${icon('cap')}<div class="brand-copy"><b>Study Hub</b><small>Grade 9 learning</small></div></div>`};
 rankLabel=function(points){const r=skillRank(points);return `<span class="rank-label" style="--rank-color:${r.color}"><img class="rank-emblem" src="./assets/ranks/${r.id}.svg" alt=""> ${r.name}</span>`};
@@ -449,9 +449,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-match-choi
 let roleDashboard = null;
 const originalGo = go;
 go = async function(p){
- if(p==='current' && auth && profile && location.pathname==='/login'){try{roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());if(roleDashboard.role==='teacher')return go('teacher');if(roleDashboard.role==='owner')return go('owner');}catch{}}
  if(p!=='teacher' && p!=='owner'){ return originalGo(p); }
- page=p; clearInterval(clockTimer);
+ page=p;const route=routeForPage(p);if(location.pathname!==route)history.pushState({studyhub:true,page:p},'',route);clearInterval(clockTimer);
  try{
   if(!auth || !profile) throw Error('Sign in to continue.');
   roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());
@@ -490,7 +489,7 @@ function ownerWorkspace(){
  html+=ts.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.username)+'</option>').join('');
  html+='</select></label><label>Class<select name="class_id" required><option value="">Choose class</option>'+cs.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')+'</select></label><button class="primary">Assign class</button></form></section></div>';
  html+='<section class="card" style="margin-top:16px"><h2>Teachers ('+ts.length+')</h2><div class="table-wrap"><table><thead><tr><th>Teacher</th><th>Classes</th><th>Access</th></tr></thead><tbody>';
- html+=ts.map(t=>'<tr><td>'+esc(t.username)+'</td><td>'+((t.classes||[]).map(esc).join(', ')||'None assigned')+'</td><td><button class="danger small" data-action="revamp-revoke:'+esc(t.id)+'">Revoke access</button></td></tr>').join('')||'<tr><td colspan="3">No teachers yet.</td></tr>';
+ html+=ts.map(t=>'<tr><td>'+esc(t.username)+'</td><td>'+((t.classes||[]).map((name)=>{const c=cs.find(x=>x.name===name);return esc(name)+(c?' <button class="small ghost" data-action="revamp-unassign:'+esc(t.id)+':'+esc(c.id)+'">Unassign</button>':'')}).join(', ')||'None assigned')+'</td><td><button class="danger small" data-action="revamp-revoke:'+esc(t.id)+'">Revoke access</button></td></tr>').join('')||'<tr><td colspan="3">No teachers yet.</td></tr>';
  html+='</tbody></table></div></section><p class="muted">New accounts are students by default. Teacher changes do not erase student records or progress.</p>';
  return html;
 }
@@ -512,6 +511,7 @@ async function revampAct(a,id){
   modal('<h2>'+esc(c.name)+' · Students</h2><form id="revamp-add-student"><input type="hidden" name="class_id" value="'+esc(c.id)+'"><label>Enroll a student by username<input name="username" required placeholder="Student username"></label><button class="primary">Add student</button></form><div class="table-wrap"><table><thead><tr><th>Student</th><th>XP</th></tr></thead><tbody>'+ss.map(p=>'<tr><td>'+esc(p.username)+'</td><td>'+number(p.points)+'</td></tr>').join('')+'</tbody></table></div>');
   return;
  }
+ if(a==='revamp-unassign'){const [uid,cls]=id.split(':');return confirmBox('Unassign this class?','The teacher will lose access to this class. Student accounts and class work remain unchanged.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'unassign_class',p:{uid,class_id:cls}},await token());roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());await go('owner');toast('Class unassigned.');},true);}
  if(a==='revamp-revoke')return confirmBox('Revoke teacher access?','This removes teacher access and class assignments. The student account and learning history remain.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'revoke_teacher',p:{uid:id}},await token());await go('owner');},true);
 }
 const priorAct=act;
