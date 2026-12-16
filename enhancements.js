@@ -4,9 +4,13 @@ const base = URL.replace(/\/$/, '');
 const tiers = [{name:'Unranked',min:0,next:200},{name:'Bronze',min:200,next:500},{name:'Silver',min:500,next:900},{name:'Gold',min:900,next:1400},{name:'Platinum',min:1400,next:2000},{name:'Diamond',min:2000,next:null}];
 const $ = s => document.querySelector(s);
 function token(){
-  for(const k of Object.keys(sessionStorage)){
-    if(k.startsWith('studyhub-v4-')){
-      try{const v=JSON.parse(sessionStorage.getItem(k)||'{}');if(v.access_token)return v.access_token}catch{}
+  // Study Hub persists signed-in sessions in localStorage; check it first.
+  // Keep sessionStorage as a fallback for older/temporary sessions.
+  for(const store of [localStorage,sessionStorage]){
+    for(const k of Object.keys(store)){
+      if(k.startsWith('studyhub-v4-')){
+        try{const v=JSON.parse(store.getItem(k)||'{}');if(v.access_token)return v.access_token}catch{}
+      }
     }
   }
   return '';
