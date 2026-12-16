@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">Population growth leveling off</title><desc id="desc">A population increases over time and then levels off at carrying capacity.</desc>
+<rect width="900" height="420" rx="22" fill="#f7f9ff"/>
+<g stroke="#dbe3ef" stroke-width="2"><path d="M105 110H850M105 180H850M105 250H850M105 320H850"/></g>
+<path d="M105 55V340H850" fill="none" stroke="#334155" stroke-width="4"/>
+<path d="M110 320C170 310 195 270 250 225S345 150 430 138S650 135 820 135" fill="none" stroke="#2684c7" stroke-width="8" stroke-linecap="round"/>
+<path d="M430 135H830" stroke="#9ca3af" stroke-width="3" stroke-dasharray="9 9"/>
+<g fill="#263449" font-family="Arial,sans-serif"><text x="460" y="390" font-size="22" text-anchor="middle">Temps</text><text x="28" y="205" font-size="20" text-anchor="middle" transform="rotate(-90 28 205)">Taille de la population</text><text x="650" y="105" font-size="22" font-weight="bold" fill="#2684c7">Stabilisation</text></g>
+</svg>
