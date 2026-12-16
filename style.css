@@ -355,3 +355,137 @@ dialog h2{font-size:23px}
  .profilebtn .rank{display:none}
  .stat b{font-size:22px}
 }
+
+
+/* Study Hub UI system — dark-first learning dashboard */
+:root{
+ --bg:#17181f;--sidebar:#1b1c25;--panel:#22242e;--panel2:#292b37;--line:#343746;
+ --text:#f4f4fa;--muted:#a0a3b5;--blue:#6d78ed;--pink:#d982b2;--purple:#9185e8;
+ --green:#72c6a4;--gold:#e7b96c;--red:#ed8796;--shadow:0 12px 36px #05060b55;
+ --hero:linear-gradient(120deg,#343b79 0%,#51447f 58%,#754b79 100%);
+}
+html:not(.light){color-scheme:dark}
+body{background:var(--bg);color:var(--text);letter-spacing:-.012em}
+.shell{grid-template-columns:244px minmax(0,1fr);gap:0;max-width:none}
+.sidebar{padding:23px 16px 18px;background:var(--sidebar);border-right:1px solid var(--line);box-shadow:8px 0 28px #05060b12}
+.brand{padding:4px 10px 25px;gap:12px}
+.brand b{font-size:21px;font-weight:780;letter-spacing:-.7px}
+.brand svg{color:#8c83f2;width:32px;height:32px}
+.navbtn{min-height:43px;border-radius:11px;padding:10px 12px;color:var(--muted);gap:12px;font-size:13px}
+.navbtn .ico{width:18px;height:18px}
+.navbtn:hover{background:var(--panel2);color:var(--text)}
+.navbtn.active{background:color-mix(in srgb,var(--purple) 22%,var(--sidebar));color:#c4bcff;border:1px solid color-mix(in srgb,var(--purple) 32%,var(--line));padding-left:12px}
+.side-label{font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:750;padding:10px 12px 4px}
+.sidebar hr{margin:11px 0;border-color:var(--line)}
+.workspace{min-width:0}
+.top{position:sticky;top:0;z-index:20;min-height:76px;padding:13px clamp(18px,3vw,34px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.top .crumb{font-size:14px;font-weight:760}
+.top .actions{align-items:center;gap:8px;margin:0}
+.profilebtn{padding:5px 9px;border:1px solid transparent;border-radius:12px}
+.profilebtn:hover{background:var(--panel2);border-color:var(--line)}
+.profilebtn .name{font-size:13px;font-weight:650}
+.rank{border:1px solid color-mix(in srgb,var(--purple) 35%,var(--line));background:color-mix(in srgb,var(--purple) 18%,var(--panel));color:#c6bcff}
+.ticker{margin:12px clamp(18px,3vw,34px) 0;padding:9px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+main{width:100%;max-width:1680px;margin:0 auto;padding:25px clamp(18px,3vw,34px) 54px}
+.heading{align-items:flex-start;margin-bottom:20px}
+.heading h1{font-size:clamp(25px,2.7vw,32px);font-weight:760}
+.heading p{font-size:13px;margin-top:6px}
+.card,.stat,.pod,.test-row,.class-card,.mode,.teacher-class-card,.owner-section .card,.teacher-section .card{
+ background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 18px #05060b12
+}
+.card{padding:20px}
+.card h2{font-size:17px;margin-bottom:13px}
+.card h3{font-size:14px}
+.stat{padding:16px 17px;min-height:100px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.stat b{font-size:25px;font-weight:780}
+.stat small{grid-column:2;font-size:11px}
+.stat>span:first-child{grid-row:1/3;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--panel2)}
+.stat.bluebg>span:first-child{color:#9ba5ff}.stat.pinkbg>span:first-child{color:#eea2c8}.stat.purplebg>span:first-child{color:#b6aaff}.stat.goldbg>span:first-child{color:#f0c77f}
+.hero,.sh-welcome{border:1px solid #55518b;border-radius:17px;background:var(--hero);box-shadow:inset 0 1px #ffffff12}
+.hero{padding:27px 29px}
+.hero h1,.sh-welcome h1{font-size:clamp(26px,3vw,36px);font-weight:780}
+.hero p,.sh-welcome p{color:#e1def5}
+.hero small,.sh-welcome-copy>small{color:#d1ccff}
+.sh-dashboard{gap:18px}
+.sh-welcome{min-height:160px;padding:25px 28px}
+.sh-welcome-mark{opacity:.22}
+.sh-metrics{gap:12px}
+.sh-dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}
+.sh-main-column,.sh-side-column{gap:17px}
+.sh-section-title{margin-bottom:12px}
+.sh-section-title h2{font-size:18px}
+.sh-section-title small{color:var(--muted);font-size:10px;letter-spacing:.1em}
+.sh-class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.class-card{min-height:132px;padding:16px}
+.class-card:before{width:3px}
+.test-list{gap:9px}
+.test-row{padding:14px 15px}
+.test-row .info{min-width:0}
+.test-row .info h3{font-size:14px}
+.test-row small{font-size:11px}
+.iconbox{width:39px;height:39px;border-radius:11px}
+.mode{border-radius:12px;min-height:78px}
+.modes{gap:9px}
+.topic{margin:12px 0}
+.bar{height:7px;border-radius:9px;overflow:hidden}
+.bar i{border-radius:9px}
+.pill{border-radius:8px;background:var(--panel2);border:1px solid var(--line);padding:4px 8px;font-size:10px}
+.notice{border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.empty{border-radius:13px;background:var(--panel2);border-color:var(--line)}
+.cols{gap:14px}
+.admin-nav{display:flex;flex-wrap:wrap;width:100%;gap:6px;padding:6px;margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.admin-nav button{border:1px solid transparent;background:transparent;border-radius:9px;font-size:12px;padding:8px 11px}
+.admin-nav button.active{background:var(--purple);color:white}
+.table-wrap{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:auto}
+th{background:var(--panel2);color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+th,td{padding:12px 13px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.quizwrap{max-width:920px;margin:0 auto;gap:14px}
+.quizwrap .card{padding:clamp(18px,3vw,28px)}
+.question{font-size:clamp(20px,2.3vw,27px);line-height:1.42}
+.option{border-radius:12px;background:var(--panel2);border-color:var(--line)}
+.option.selected{background:color-mix(in srgb,var(--purple) 20%,var(--panel));border-color:var(--purple)}
+.letter{background:var(--panel);border:1px solid var(--line)}
+.translation{background:var(--panel2);border-color:var(--line)}
+.result-hero{background:var(--hero);border-radius:17px}
+.pod{padding:19px}
+.authpage{background:radial-gradient(ellipse at 18% 0%,#6c6fdf20,transparent 42%),var(--bg)}
+.authcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.settings>.card{padding:20px}
+dialog{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:0 28px 90px #000a}
+#toast{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.teacher-section,.owner-section{display:grid;gap:16px}
+.teacher-class-card{padding:19px}
+.teacher-class-card h2{font-size:17px}
+.teacher-class-card .actions{flex-wrap:wrap}
+.mobile-nav{background:color-mix(in srgb,var(--sidebar) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(18px)}
+.mobile-nav button{border-radius:10px;font-size:10px}
+.mobile-nav button.active{background:color-mix(in srgb,var(--purple) 22%,var(--sidebar));color:#c5bdff}
+.sidebar-toggle{border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--muted);min-height:35px;padding:7px 10px;font-size:11px}
+.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.sidebar-collapsed .sidebar{padding:20px 10px}
+.sidebar-collapsed .brand{justify-content:center;padding-inline:0}
+.sidebar-collapsed .brand-copy,.sidebar-collapsed .nav-label,.sidebar-collapsed .side-label{display:none}
+.sidebar-collapsed .navbtn{justify-content:center;padding:10px}
+@media(max-width:1120px){
+ .shell{grid-template-columns:210px minmax(0,1fr)}
+ .sh-dashboard-grid{grid-template-columns:minmax(0,1.25fr) minmax(250px,.8fr)}
+}
+@media(max-width:760px){
+ .shell{display:block}.sidebar{display:none}
+ .top{min-height:62px;padding:9px 13px}
+ main{padding:17px 13px 100px}
+ .ticker{margin:10px 13px 0}
+ .sh-dashboard-grid{grid-template-columns:1fr}
+ .sh-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sh-welcome{padding:22px}
+ .admin-nav{flex-wrap:nowrap}
+ .teacher-class-card{padding:15px}
+}
+@media(max-width:430px){
+ .sh-class-grid,.class-grid{grid-template-columns:1fr}
+ .top .crumb{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .profilebtn .name,.profile-rank{display:none}
+ .sh-metrics .stat{min-height:86px}
+ .stat b{font-size:21px}
+}
