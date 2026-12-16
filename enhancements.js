@@ -60,6 +60,9 @@ function addAlertButton(el,details){
 }
 function applySiteControls(detail){
  const main=$('#main'),controls=detail?.siteControls||{},features=controls.features||{};
+ const calcButton=document.querySelector('#sh-tools [data-sh-open="calculator"]');
+ if(calcButton)calcButton.hidden=!(detail?.page==='quiz'&&detail?.isMathQuiz===true);
+ const calcPanel=$('#sh-calculator');if(calcPanel&&!(detail?.page==='quiz'&&detail?.isMathQuiz===true))calcPanel.hidden=true;
  const rules=[['current','current'],['past','past'],['leaders','leaders'],['battle','battle'],['flash','choose-flash'],['rewards','rewards'],['progress','progress'],['battlepass','battlepass']];
  rules.forEach(([key,action])=>{if(features[key]===false)document.querySelectorAll('[data-action="'+action+'"]').forEach(x=>x.hidden=true)});
  if(features.classes===false)document.querySelectorAll('[data-action^="class:"]').forEach(x=>x.hidden=true);
