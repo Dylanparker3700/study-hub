@@ -62,3 +62,12 @@ The migration has **not** been applied to Supabase. Until it is applied, the new
 7. Test responsive layouts at phone, tablet, and desktop widths.
 8. Re-run Supabase security advisors and verify no unintended public access was introduced.
 9. Only after successful review and smoke tests, merge and deploy.
+
+
+## Full visual redesign (2026-12-16)
+
+The earlier incremental dashboard styling was not considered a finished visual direction. A full application-wide visual system has now been added to the stylesheet and asset versions refreshed. It applies consistently to the student dashboard, class and test views, quizzes, results, progress, leaderboard, rewards, flashcards, admin tools, teacher and owner workspaces, forms, tables, dialogs, and mobile navigation.
+
+Design direction: restrained charcoal surfaces, clearer hierarchy, consistent spacing, one strong blue action color, limited secondary pink/purple accents, subtle borders, calmer cards, accessible focus states, and responsive layouts. The intent is to replace the mixed gradients, inconsistent card treatments, and overly busy visual elements from the old UI rather than merely recolor the home screen.
+
+The visual changes are isolated to the revamp branch. A static CI run is in progress; no browser-based visual regression or device testing has yet been completed. The production site and database remain unchanged.
