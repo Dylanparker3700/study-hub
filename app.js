@@ -532,7 +532,7 @@ async function revampAct(a,id){
  }
  if(a==='revamp-remove-student'){const [cls,uid]=id.split(':');return confirmBox('Remove student from class?','This only removes the class membership. Their account, XP and learning history stay unchanged.',async()=>{await http('/rest/v1/rpc/hub_teacher_manage',{operation:'remove_student',p:{class_id:cls,uid}},await token());await refresh();await go('teacher');toast('Student removed from this class.');},true);}
  if(a==='revamp-unassign'){const [uid,cls]=id.split(':');return confirmBox('Unassign this class?','The teacher will lose access to this class. Student accounts and class work remain unchanged.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'unassign_class',p:{uid,class_id:cls}},await token());roleDashboard=await http('/rest/v1/rpc/hub_role_dashboard',{},await token());adminTab='Teacher access';await go('admin');toast('Class unassigned.');},true);}
- if(a==='revamp-revoke')return confirmBox('Revoke teacher access?','This removes teacher access and class assignments. The student account and learning history remain.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'revoke_teacher',p:{uid:id}},await token());await go('owner');},true);
+ if(a==='revamp-revoke')return confirmBox('Revoke teacher access?','This removes teacher access and class assignments. The student account and learning history remain.',async()=>{await http('/rest/v1/rpc/hub_owner_roles',{operation:'revoke_teacher',p:{uid:id}},await token());adminTab='Teacher access';await go('admin');},true);
 }
 const priorAct=act;
 act=async function(a,b){const parts=a.split(':');if(parts[0].startsWith('revamp-'))return revampAct(parts[0],parts.slice(1).join(':'));return priorAct(a,b);};
@@ -540,8 +540,8 @@ document.addEventListener('submit',async e=>{
  if(!['revamp-grant','revamp-assign','revamp-add-student','revamp-question-form'].includes(e.target.id))return;
  e.preventDefault();const fd=new FormData(e.target);
  try{
-  if(e.target.id==='revamp-grant'){await http('/rest/v1/rpc/hub_owner_roles',{operation:'grant_teacher',p:{uid:fd.get('uid')}},await token());await go('owner');toast('Teacher access granted.');}
-  else if(e.target.id==='revamp-assign'){await http('/rest/v1/rpc/hub_owner_roles',{operation:'assign_class',p:{uid:fd.get('uid'),class_id:fd.get('class_id')}},await token());await go('owner');toast('Class assigned.');}
+  if(e.target.id==='revamp-grant'){await http('/rest/v1/rpc/hub_owner_roles',{operation:'grant_teacher',p:{uid:fd.get('uid')}},await token());adminTab='Teacher access';await go('admin');toast('Teacher access granted.');}
+  else if(e.target.id==='revamp-assign'){await http('/rest/v1/rpc/hub_owner_roles',{operation:'assign_class',p:{uid:fd.get('uid'),class_id:fd.get('class_id')}},await token());adminTab='Teacher access';await go('admin');toast('Class assigned.');}
   else if(e.target.id==='revamp-add-student'){await http('/rest/v1/rpc/hub_teacher_manage',{operation:'add_student_by_username',p:{class_id:fd.get('class_id'),username:fd.get('username')}},await token());await go('teacher');toast('Student enrolled.');}
   else {const options=[fd.get('a'),fd.get('b'),fd.get('c'),fd.get('d')];const key=fd.get('answer');await http('/rest/v1/rpc/hub_teacher_manage',{operation:'save_question',p:{class_id:fd.get('class_id'),unit:fd.get('unit'),topic:fd.get('topic'),prompt:fd.get('prompt'),options:options,answer:options[['A','B','C','D'].indexOf(key)],explanation:fd.get('explanation'),translation:fd.get('translation'),image_url:fd.get('image_url')}},await token());await go('teacher');toast('Question saved.');}
  }catch(err){toast(err.message,true);}
