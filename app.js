@@ -33,7 +33,11 @@ const RANK_TIERS=[
  {id:'silver',name:'Silver',min:500,next:900,color:'#c5d0df',icon:'shield-check'},
  {id:'gold',name:'Gold',min:900,next:1400,color:'#f0c35d',icon:'award'},
  {id:'platinum',name:'Platinum',min:1400,next:2000,color:'#79ddc4',icon:'gem'},
- {id:'diamond',name:'Diamond',min:2000,next:null,color:'#8fc5ff',icon:'diamond'}
+ {id:'diamond',name:'Diamond',min:2000,next:2500,color:'#8fc5ff',icon:'diamond'},
+ {id:'master',name:'Master',min:2500,next:3000,color:'#b69aff',icon:'award'},
+ {id:'grandmaster',name:'Grandmaster',min:3000,next:4000,color:'#ff9cbb',icon:'trophy'},
+ {id:'elite',name:'Elite',min:4000,next:5000,color:'#ff9d62',icon:'flame'},
+ {id:'champion',name:'Champion',min:5000,next:null,color:'#f4d36b',icon:'crown'}
 ];
 const PFP_CATALOG=[
  {id:'pfp-ach-first',name:'First Step',type:'avatar',icon:'sparkles',unlock:'Master your first question',group:'Achievement'},
