@@ -467,7 +467,7 @@ act=async function(a,b){
 };
 
 const shRenderShell=shell;
-shell=function(content){shRenderShell(content);window.dispatchEvent(new CustomEvent('studyhub:render',{detail:{profile:profile,page:page,points:Number(profile?.points)||0,siteControls:siteControls}}))};
+shell=function(content){shRenderShell(content);window.dispatchEvent(new CustomEvent('studyhub:render',{detail:{profile:profile,page:page,points:Number(profile?.points)||0,quizUnit:page==='quiz'?quiz?.unit:null,isMathQuiz:page==='quiz'&&String(quiz?.unit||'').startsWith('math9-'),siteControls:siteControls}}))};
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-match-choice]');if(!b)return;const form=b.closest('#battle-answer');if(!form)return;const hidden=form.querySelector('#battle-choice-value');if(hidden)hidden.value=b.dataset.matchChoice;form.querySelectorAll('[data-match-choice]').forEach(x=>x.classList.toggle('selected',x===b));const submit=form.querySelector('#battle-submit');if(submit)submit.disabled=false});
 
