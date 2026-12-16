@@ -1,0 +1,23 @@
+name: Static checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - autopilot/revamp-foundation
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check application JavaScript syntax
+        run: node --input-type=module --check < app.js
+      - name: Validate question bank JSON
+        run: node -e "JSON.parse(require('node:fs').readFileSync('bank.json', 'utf8'))"
+      - name: Check required app assets
+        run: test -f index.html && test -f style.css && test -f config.js && test -f 404.html
